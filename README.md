@@ -14,6 +14,7 @@ Live site: https://pushpingeo.github.io/rushton/ · How it was built: https://pu
 | `data/vessels.csv` | Ship details and photos | Yes |
 | `data/corrections.csv` | Documented fixes to slips in the register | Yes |
 | `data/notes.csv` | Short background notes, each with its basis | Yes |
+| `data/card_boxes.csv` | Where a line sits on its card photo (image, seq, x, y, w, h as fractions of the image), for the hover highlight in the Data view | Yes |
 | `data/context.js` | Timeline in the Context tab, each item with its basis | Yes |
 | `data/voyages.js`, `data/checks.js` | Generated: never edit | No |
 

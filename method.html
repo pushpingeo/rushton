@@ -113,12 +113,14 @@ footer{border-top:1px solid var(--rule);padding:24px 0 40px;color:var(--dim);fon
   <tr><th>Card</th><th>Was</th><th>Now</th><th>Why</th></tr>
   <tr><td>City of Norwich No. 9, second side (Nov 1944)</td><td>Freetown</td><td>Fremantle</td><td>The card reads “Fre”, the same abbreviation it uses for Fremantle elsewhere. Freetown, in West Africa, would have meant crossing two oceans in eight days.</td></tr>
   <tr><td>City of Rangoon No. 7, second side (Jul 1942)</td><td>Freetown 5 July</td><td>Freetown 15 July</td><td>The “1” runs into the end of the port name. 5 July would mean 3,100 nautical miles in five days.</td></tr>
+  <tr><td>City of Rangoon No. 7, first side (Nov 1941)</td><td>Blue note “Mersey 3/11”</td><td>Sailed from the Mersey, 30 Nov 1941</td><td>Red ink, so a sailing, not a note, and the date is 30/11. That is the day convoy OS13 left Liverpool. Found while marking the card for the Data view.</td></tr>
   <tr><td>Port list</td><td>Albany, New York</td><td>Albany, Western Australia</td><td>Positioned at the wrong Albany. The card has the ship between Fremantle and Sydney.</td></tr>
   <tr><td>Register, City of Durban</td><td>Joined 28 Mar 1950</td><td>28 Mar 1951</td><td>Falls between a discharge on 27 March 1951 and the next engagement in April 1951. Kept on record in <a href="https://github.com/pushpingeo/rushton/blob/main/data/corrections.csv">corrections.csv</a>.</td></tr>
 </table>
 <p>One earlier transcription, of a City of Chester card, turned out not to match its photograph at all and was deleted. That’s why every card point on the map links back to the card it came from, so anyone can check the reading for themselves.</p>
 
 <h2>The data</h2>
+<p>The <strong>Data</strong> switch above the map shows it without leaving the site: his register exactly as transcribed, and every voyage card line from his time on each ship next to the card photograph. That includes the lines that aren’t drawn on the map. For the City of Rangoon voyage over Christmas 1941, hovering a line also outlines it on the card, so the reading can be checked by eye. Marking where each line sits on a card is done by hand (<a href="https://github.com/pushpingeo/rushton/blob/main/data/card_boxes.csv">card_boxes.csv</a>), and so far only that voyage is done.</p>
 <p>All of it is public on <a href="https://github.com/pushpingeo/rushton">GitHub</a>: the register, the transcriptions, the port list, both scripts and the card photographs. To fix something, correct the source file (never the generated <code>data/voyages.js</code>), then run:</p>
 <p><code>python3 build/build_voyages.py &amp;&amp; python3 build/check_voyages.py</code></p>
 
@@ -127,8 +129,8 @@ footer{border-top:1px solid var(--rule);padding:24px 0 40px;color:var(--dim);fon
   <div class="wrap">W. J. Rushton — A Life at Sea. With thanks to Isabelle, Elisabeth and Sarah at the Guildhall Library, Casper at The National Archives, Doc Vernon at merchant-navy.net, and Brian Watson at benjidog.co.uk for the vessel photographs. <a href="./">Back to the map</a>.</div>
 </footer>
 
-<script src="data/voyages.js?v=20261129c"></script>
-<script src="data/checks.js?v=20261129c"></script>
+<script src="data/voyages.js?v=20261129d"></script>
+<script src="data/checks.js?v=20261129d"></script>
 <script>
 (function(){
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

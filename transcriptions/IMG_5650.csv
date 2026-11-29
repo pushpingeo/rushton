@@ -54,7 +54,7 @@ seq,ship_name,date,date_raw,type,port_id,port_raw,port_inferred,notes
 53,City of Rangoon,,15/9,note,,,FALSE,Blue parenthetical '(L.M) 15/9' - doesn't fit chronologically here; most likely a citation cross-reference
 54,City of Rangoon,1941-11-14,14/11,arrival,liverpool,Liv,FALSE,black = arrival
 55,City of Rangoon,1941-11-29,29/11,sailing,liverpool,,TRUE,red = sailing
-56,City of Rangoon,,3/11,note,,,FALSE,Blue note 'Mersey 3/11' - position and colour uncertain relative to the surrounding entries
+56,City of Rangoon,1941-11-30,30/11,sailing,river-mersey,Mersey,FALSE,"red = sailing. CORRECTED 2026-11-29 on re-reading the image: this is red ink, 'Mersey 30/11' (Lloyd's reference 'Dec 2' above), not a blue note dated 3/11. It records the ship leaving the Mersey on 30 November 1941, the day convoy OS13 sailed from Liverpool."
 57,City of Rangoon,1941-12-21,21/12,arrival,freetown,Freetn,FALSE,"black = arrival. Year changes to 1942 here, boxed between the reference columns"
 58,City of Rangoon,1942-01-08,8/1,sailing,freetown,Freet,FALSE,red = sailing
 59,City of Rangoon,,27/12,note,,,FALSE,Blue parenthetical '(Freet) 27/12' - doesn't fit chronologically here; likely a citation cross-reference
@@ -62,4 +62,4 @@ seq,ship_name,date,date_raw,type,port_id,port_raw,port_inferred,notes
 61,City of Rangoon,1942-01-22,22/1,note,,,FALSE,"WARTIME INCIDENT - blue notes read 'Re repairs. Will be delayed a month at Table Bay' and 'The bad weather damage re.' - the ship needed a month's repairs at Table Bay for weather damage, tying together the cyclone/storm damage referenced earlier on this card"
 62,City of Rangoon,1942-01-22,22/1,arrival,table-bay,Table,FALSE,black = arrival
 63,City of Rangoon,,10/1,note,,,FALSE,Blue parenthetical '(Freetown) 10/1' - citation cross-reference
-64,City of Rangoon,,6/2,note,,,FALSE,"Blue parenthetical '(Lo.) 6/2' - a Lloyd's Agent citation. Card ends 'P.T.O.' (second side not yet transcribed)"
+64,City of Rangoon,,6/2,note,,,FALSE,Blue parenthetical '(Lo.) 6/2' - a Lloyd's Agent citation. Card ends 'P.T.O.' (second side not yet transcribed)
