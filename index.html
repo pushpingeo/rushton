@@ -451,7 +451,9 @@ dl.spec dd{margin:0}
 /* ── Evidence & honesty additions (2026-11) ───────────────── */
 .map-msg{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:4;max-width:min(380px,80vw);background:rgba(4,18,40,.92);border:1px solid rgba(255,255,255,.15);border-left:3px solid var(--brass);border-radius:3px;padding:12px 16px;font-size:12.5px;line-height:1.5;color:var(--lamp-dim)}
 .map-msg b{display:block;color:var(--lamp);font-weight:500;margin-bottom:3px}
-.map-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:40px;text-align:center;font-size:13px;color:var(--lamp-dim);background:var(--ink)}
+.map-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:40px 440px 40px 430px;text-align:center;font-size:13px;line-height:1.5;color:var(--lamp-dim);background:var(--ink)}
+@media (max-width:1280px){.map-fallback{padding:260px 440px 40px 40px}}
+@media (max-width:900px){.map-fallback{padding:200px 30px 45vh}}
 .leg-link{color:var(--brass);text-decoration:none;border-left:1px solid var(--hair);padding-left:12px}
 .leg-link:hover{color:#fff}
 .nav-filter{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:4px;font-family:"IBM Plex Mono",monospace;font-size:8.5px;letter-spacing:.06em;color:var(--lamp-dim);cursor:pointer;white-space:nowrap}
