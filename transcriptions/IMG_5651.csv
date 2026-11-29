@@ -1,5 +1,5 @@
 seq,ship_name,date,date_raw,type,port_id,port_raw,port_inferred,notes
-1,City of Rangoon,1942-03-02,2/3,note,,,FALSE,"Red header note 'Left Table Bay 2/3' - marks the end of the month-long repair stop flagged at the close of IMG_5650. Blue header note 'Re damage - struck check' (possibly 'strut check') - a further inspection/damage note. Card labelled 'No 7 (second side)' - directly continues IMG_5650"
+1,City of Rangoon,1942-03-02,2/3,note,,,FALSE,Red header note 'Left Table Bay 2/3' - marks the end of the month-long repair stop flagged at the close of IMG_5650. Blue header note 'Re damage - struck check' (possibly 'strut check') - a further inspection/damage note. Card labelled 'No 7 (second side)' - directly continues IMG_5650
 2,City of Rangoon,,,note,,,FALSE,"A run of blue citation-style entries follows rather than normal port calls: 'Mar 9/31', '19/11', '(Liv) 5/3', 'Apl 23/22', '(Lo) 22/4', 'No damage to government cargo', 'May 11/33', '10/5', 'abt 13' - these read as a sequence of inspection/Lloyd's Agent reports confirming no damage to cargo, rather than dated arrivals or sailings. Not resolved into discrete rows"
 3,City of Rangoon,1942-05-11,11/5,arrival,durban,Durb Rds,FALSE,"black = arrival ('Durban Roads'), the first real port call after the Table Bay repair stop"
 4,City of Rangoon,1942-05-18,18/5,sailing,durban,,TRUE,red = sailing
@@ -13,7 +13,7 @@ seq,ship_name,date,date_raw,type,port_id,port_raw,port_inferred,notes
 12,City of Rangoon,1942-06-21,21/6,arrival,table-bay,Table,FALSE,black = arrival
 13,City of Rangoon,,,note,,,FALSE,Blue note reading approximately 'Had tank/top leakage' - another leak issue noted at this Table Bay call
 14,City of Rangoon,1942-06-30,30/6,sailing,table-bay,,TRUE,red = sailing
-15,City of Rangoon,1942-07-05,5/7,arrival,freetown,Freet,FALSE,black = arrival
+15,City of Rangoon,1942-07-15,15/7,arrival,freetown,Freet,FALSE,"black = arrival. CORRECTED 2026-11-29 on re-reading the image: the date is 15/7, not 5/7 - the ""1"" runs into the tail of the ""t"" in ""Freet"". 5/7 would mean Table Bay to Freetown (3,100+ nautical miles) in 5 days, which a speed check flagged as impossible; 15/7 gives about 9 knots."
 16,City of Rangoon,1942-07-25,25/7,sailing,freetown,,TRUE,red = sailing
 17,City of Rangoon,1942-08-15,15/8,arrival,liverpool,Liv,FALSE,black = arrival
 18,City of Rangoon,,15/6,note,,,FALSE,Blue parenthetical '(L.M) 15/6' - doesn't fit chronologically here; likely a citation cross-reference
@@ -54,4 +54,4 @@ seq,ship_name,date,date_raw,type,port_id,port_raw,port_inferred,notes
 53,City of Rangoon,,19/2,note,,,FALSE,Blue parenthetical '(Beira) 19/2' - doesn't fit chronologically here; likely a citation cross-reference
 54,City of Rangoon,1943-04-25,25.4.43,note,,,FALSE,"'OHMS' marker dated 25.4.43 - the ship going onto (or confirming) Admiralty requisition; no explicit 'on'/'off' label this time, unlike earlier cards' boxed notes"
 55,City of Rangoon,1943-04-25,-|-,arrival,port-said,,TRUE,"ditto mark - still at Port Said, no new citation beyond confirming presence"
-56,City of Rangoon,1943-04-27,27/4,sailing,port-said,,TRUE,"red = sailing. Card ends 'Contd on card no 8' (not yet identified)"
+56,City of Rangoon,1943-04-27,27/4,sailing,port-said,,TRUE,red = sailing. Card ends 'Contd on card no 8' (not yet identified)

@@ -19,9 +19,9 @@ seq,ship_name,date,date_raw,type,port_id,port_raw,port_inferred,notes
 18,City of Norwich,1944-10-21,21/10,arrival,sandheads,Sandh,FALSE,"black = arrival, same day - passing the pilot station again outbound"
 19,City of Norwich,1944-10-26,26/10,arrival,ceylon,Cey,FALSE,black = arrival
 20,City of Norwich,1944-10-26,26/10,sailing,ceylon,,TRUE,"red = sailing, same day"
-21,City of Norwich,1944-11-10,10/11,arrival,freetown,Freet,FALSE,black = arrival
-22,City of Norwich,1944-11-14,14/11,sailing,freetown,,TRUE,red = sailing
-23,City of Norwich,1944-11-22,22/11,arrival,sydney-nsw,Syd,FALSE,"UNCERTAIN geography - black = arrival, reads 'Syd'. Freetown to Sydney is an enormous jump; resolved to Sydney NSW (rather than Sydney, Nova Scotia) because the very next calls are Port Kembla and Melbourne, confirming an Australian leg"
+21,City of Norwich,1944-11-10,10/11,arrival,fremantle,Fre,FALSE,"black = arrival. CORRECTED 2026-11-29 on re-reading the image: the card reads ""Fre"" (Fremantle, as at 29/12 and 16/3 on this card), not ""Freet"". The original reading put the ship at Freetown (West Africa) between Ceylon and Sydney, which a speed check flagged as impossible."
+22,City of Norwich,1944-11-14,14/11,sailing,fremantle,,TRUE,"red = sailing (port carried from seq 21, corrected to Fremantle 2026-11-29)"
+23,City of Norwich,1944-11-22,22/11,arrival,sydney-nsw,Syd,FALSE,"UNCERTAIN geography - black = arrival, reads 'Syd'. Freetown to Sydney is an enormous jump; resolved to Sydney NSW (rather than Sydney, Nova Scotia) because the very next calls are Port Kembla and Melbourne, confirming an Australian leg [2026-11-29: the ""enormous jump"" was a misreading of seq 21 - the previous port is Fremantle, so Sydney NSW is confirmed.]"
 24,City of Norwich,1944-11-30,30/11,sailing,sydney-nsw,,TRUE,red = sailing
 25,City of Norwich,1944-12-01,1/12,arrival,port-kembla,P.Kembla,FALSE,"black = arrival. NEW PORT (Port Kembla, NSW)"
 26,City of Norwich,1944-12-06,6/12,sailing,port-kembla,,TRUE,red = sailing
@@ -61,4 +61,4 @@ seq,ship_name,date,date_raw,type,port_id,port_raw,port_inferred,notes
 60,City of Norwich,1945-08-14,14/8,arrival,ceylon,Cey,FALSE,black = arrival
 61,City of Norwich,1945-08-24,24/8,sailing,ceylon,,TRUE,red = sailing
 62,City of Norwich,1945-09-08,8/9,arrival,fremantle,Fre,FALSE,black = arrival
-63,City of Norwich,1945-09-12,12/9,sailing,fremantle,,TRUE,"red = sailing. Card ends 'Contd on card No 10' (not yet identified)"
+63,City of Norwich,1945-09-12,12/9,sailing,fremantle,,TRUE,red = sailing. Card ends 'Contd on card No 10' (not yet identified)

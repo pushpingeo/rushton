@@ -5,7 +5,7 @@ st-abb-s-head,Abbs,St Abb's Head,,,,
 aberayron,Abr,Aberayron,,,,
 aberystwith,Abs,Aberystwith,,,,
 adelaide,Adl,Adelaide,138.5999312,-34.9281805,,
-albany,Alb,Albany,-73.7549680,42.6511674,,
+albany,Alb,Albany,117.8840,-35.0228,,"Albany, Western Australia (King George Sound). Corrected 2026-11: had been geocoded to Albany, New York; the only card use (IMG_5649, City of Norwich 1945) is between Fremantle and Sydney."
 alborough,Ald,Alborough,,,,
 algiers,Alg,Algiers,3.0588445,36.7729333,,
 algeciras,Algec,Algeciras,,,,
@@ -276,7 +276,7 @@ new-orleans,N O,New Orleans,,,,
 nova-scotia,N S,Nova Scotia,,,,
 new-south-wales,N S W,New South Wales,,,,
 new-westminster,N West,New Westminster,,,,
-new-york,N Y,New York,-74.0060152,40.7127281,,
+new-york,N Y,New York,-74.0060152,40.7127281,NYC; Ellis Island New York,Aliases NYC and Ellis Island New York are how the CRS10 register writes it.
 naples,Nap,Naples,14.2487679,40.8358846,,
 st-nazaire,Naz,St Nazaire,,,,
 nieuwe-diep,Ndp,Nieuwe Diep,,,,
@@ -565,3 +565,4 @@ iskenderun,Iskenderun,Iskenderun,36.1673,36.5865,Alexandretta,country: Turkey (a
 lattakia,Lattakia,Lattakia,35.7833,35.5167,Latakia,country: Syria - first appearance IMG_5671
 larnaca,Larnaca,Larnaca,33.6333,34.9167,,country: Cyprus - first appearance IMG_5671
 three-rivers,,Three Rivers,-72.5477,46.3432,Trois-Rivieres,"country: Canada (Quebec, on the St Lawrence - Trois-Rivieres) - first appearance IMG_5672"
+birkenhead,,Birkenhead,-3.0145,53.3934,,Written in full in the CRS10 register as a place of engagement/discharge. Coordinates: Birkenhead docks.
