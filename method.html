@@ -72,6 +72,8 @@ footer{border-top:1px solid var(--rule);padding:24px 0 40px;color:var(--dim);fon
 <h3>Lloyd’s Voyage Record Cards</h3>
 <p>Lloyd’s of London kept a card for each merchant ship, logging every arrival and sailing reported to them, port by port and day by day. The Guildhall Library in the City of London holds them. These cards say where the <em>ship</em> was. They don’t mention William at all. Lining the two up is what places him: if the register has him aboard between two dates, the card shows where his ship was on those days.</p>
 <p>So far, 47 card sides have been photographed and transcribed, covering the City Line ships he served on from 1940 to 1951. None have been found yet for his earlier ships.</p>
+<h3>Other sources</h3>
+<p>Where the map says anything about convoys, it comes from published convoy records, checked against the voyage card dates: <a href="https://convoyweb.org.uk/oskms/os013.htm">convoyweb</a> for convoy make-up and dates, and <a href="https://uboat.net/italian_submarines/boats/41">uboat.net</a> for submarine contacts. The Context tab labels anything that is general history.</p>
 
 <h2>How the map was put together</h2>
 <ol class="steps">
@@ -98,7 +100,7 @@ footer{border-top:1px solid var(--rule);padding:24px 0 40px;color:var(--dim);fon
   <li><strong>Codes in the register.</strong> Some places are written as codes (“150”, “151”, “P.Lan”) that haven’t been worked out yet. They are shown as written.</li>
   <li><strong>Ship details.</strong> Year built and tonnage come from secondary sources unless marked “voyage card”, and haven’t yet been checked against Lloyd’s Register.</li>
   <li><strong>Some card sides are missing</strong>, and a handful of entries on the cards we do have are flagged as uncertain. They’re marked in the app wherever they appear.</li>
-  <li><strong>Before 1918 and after 1951.</strong> Family memory has him going to sea in 1915. The register starts in 1918 and has only one entry after 1951: Rodsley, 1963.</li>
+  <li><strong>Before 1918 and after 1951.</strong> The register starts in 1918 and has only one entry after 1951 (Rodsley, 1963). He retired in 1968, so his last few years at sea aren’t in the register we have.</li>
 </ul>
 
 <h2 id="checks">Open questions and corrections</h2>
@@ -122,11 +124,11 @@ footer{border-top:1px solid var(--rule);padding:24px 0 40px;color:var(--dim);fon
 
 </main>
 <footer>
-  <div class="wrap">W. J. Rushton — A Life at Sea. With thanks to Elizabeth and Isabelle at the Guildhall Library, Doc Vernon at merchant-navy.net, and Brian Watson at benjidog.co.uk for the vessel photographs. <a href="./">Back to the map</a>.</div>
+  <div class="wrap">W. J. Rushton — A Life at Sea. With thanks to Isabelle, Elisabeth and Sarah at the Guildhall Library, Casper at The National Archives, Doc Vernon at merchant-navy.net, and Brian Watson at benjidog.co.uk for the vessel photographs. <a href="./">Back to the map</a>.</div>
 </footer>
 
-<script src="data/voyages.js?v=20261129"></script>
-<script src="data/checks.js?v=20261129"></script>
+<script src="data/voyages.js?v=20261129b"></script>
+<script src="data/checks.js?v=20261129b"></script>
 <script>
 (function(){
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
