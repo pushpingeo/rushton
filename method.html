@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How this was built — W. J. Rushton, A Life at Sea</title>
+<meta name="description" content="Sources, method and known gaps behind the map of William James Rushton's merchant navy career.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ensign:#C8102E;--canton:#012169;--brass:#9a7b14;--gold:#C9A227;--ink:#071628;--text:#1d2633;--dim:#566173;--rule:#dde2ea;--bg:#f7f6f2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+header{background:var(--ink);color:#fff;border-top:4px solid var(--ensign)}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+header .wrap{padding-top:28px;padding-bottom:30px}
+.back{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);text-decoration:none}
+.back:hover{color:#fff}
+h1{font-family:"Big Shoulders Display",sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(34px,6vw,52px);line-height:.95;margin:16px 0 10px;letter-spacing:.01em}
+h1 em{font-style:normal;color:var(--ensign)}
+header p{color:#A8C4D8;margin:0;max-width:60ch}
+main{padding:10px 0 60px}
+h2{font-family:"Big Shoulders Display",sans-serif;font-weight:600;text-transform:uppercase;font-size:27px;letter-spacing:.02em;margin:44px 0 8px;color:var(--canton)}
+h3{font-size:16.5px;margin:24px 0 4px}
+p,li{max-width:68ch}
+a{color:var(--canton)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 6px}
+.stat{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:12px 14px}
+.stat b{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:32px;line-height:1;color:var(--ink)}
+.stat span{font-size:13px;color:var(--dim)}
+ol.steps{padding-left:22px}
+ol.steps li{margin:0 0 14px}
+.ev{display:grid;grid-template-columns:34px 1fr;gap:4px 14px;align-items:start;margin:16px 0}
+.sym{width:16px;height:16px;border-radius:50%;margin:5px auto 0}
+.sym.card{background:var(--gold);box-shadow:0 0 0 2px #071628}
+.sym.reg{background:#fff;border:3px solid var(--gold)}
+.sym.inf{background:transparent;border:2px solid var(--gold)}
+.sym.line{width:30px;height:3px;border-radius:2px;background:var(--gold);margin-top:12px}
+.sym.dots{width:30px;height:0;border-top:3px dotted var(--gold);border-radius:0;margin-top:12px}
+.ev p{margin:0}
+.ev strong{display:block}
+.box{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--gold);border-radius:3px;padding:14px 18px;margin:18px 0}
+ul.issues{list-style:none;padding:0;margin:10px 0}
+ul.issues li{background:#fff;border:1px solid var(--rule);border-radius:3px;padding:10px 14px;margin:0 0 8px;font-size:15px}
+ul.issues li .k{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brass);margin-right:6px}
+ul.issues li a{font-weight:500}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:500}
+code{font-family:"IBM Plex Mono",monospace;font-size:.88em;background:#eceae3;padding:1px 5px;border-radius:2px}
+footer{border-top:1px solid var(--rule);padding:24px 0 40px;color:var(--dim);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="back" href="./">&larr; Back to the map</a>
+    <h1>How this was <em>built</em></h1>
+    <p>Where every port, date and line on the map comes from, how sure we can be of each, and what still isn’t known.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="stats" id="stats"></div>
+
+<h2>The sources</h2>
+<p>Two kinds of record survive for William’s time at sea, and they do different jobs.</p>
+<h3>His CRS10 register</h3>
+<p>His seaman’s pouch at the National Archives, Kew (BT 372/2949/41, discharge number 866848) holds his CRS10 card. It lists every ship he signed on to: the ship’s official number, the date and place he joined, the date and place he left, and often his rank. It says <em>which</em> ship he was on and <em>when</em>, but nothing about where the ship went. Several discharge dates are missing. Where one is, the register simply repeats the date he joined his next ship.</p>
+<h3>Lloyd’s Voyage Record Cards</h3>
+<p>Lloyd’s of London kept a card for each merchant ship, logging every arrival and sailing reported to them, port by port and day by day. The Guildhall Library in the City of London holds them. These cards say where the <em>ship</em> was. They don’t mention William at all. Lining the two up is what places him: if the register has him aboard between two dates, the card shows where his ship was on those days.</p>
+<p>So far, 47 card sides have been photographed and transcribed, covering the City Line ships he served on from 1940 to 1951. None have been found yet for his earlier ships.</p>
+
+<h2>How the map was put together</h2>
+<ol class="steps">
+  <li><strong>The register was typed up</strong> into one row per engagement (<a href="https://github.com/pushpingeo/rushton/blob/main/transcriptions/engagements.csv">engagements.csv</a>), keeping places exactly as written, including codes nobody has identified yet.</li>
+  <li><strong>Each voyage card was transcribed</strong>, one dated entry at a time (<a href="https://github.com/pushpingeo/rushton/tree/main/transcriptions">transcriptions/</a>). The cards are handwritten in black for arrivals and red for sailings, with abbreviated port names. The transcription was done with Claude, an AI model, working from the photographs under a written method: zoom in on anything ambiguous, check every reading makes sense in date order and on a map, and flag doubt instead of guessing. Entries that couldn’t be read confidently are kept in the files but left off the map.</li>
+  <li><strong>Every port was given a position</strong> (<a href="https://github.com/pushpingeo/rushton/blob/main/data/ports.csv">ports.csv</a>), using Lloyd’s own list of port abbreviations and checking each place against the ship’s route. Several first guesses pointed to the wrong place with the same name, such as an Alexandria in Italy and a Balboa in Spain.</li>
+  <li><strong>The register was checked against the cards.</strong> Where the register includes notes from US immigration records, five out of six match the cards to within a day.</li>
+  <li><strong>A script joins them up</strong> (<a href="https://github.com/pushpingeo/rushton/blob/main/build/build_voyages.py">build_voyages.py</a>). For each engagement it takes the card entries dated between his joining and leaving the ship. Anyone can re-run it and get the same map from the same files.</li>
+  <li><strong>A second script looks for mistakes</strong> (<a href="https://github.com/pushpingeo/rushton/blob/main/build/check_voyages.py">check_voyages.py</a>): a ship that would have had to sail faster than any cargo liner could, engagements that overlap, or a card that puts the ship somewhere other than where the register says he joined. Each flag is a reason to go back to the original document. What it found is listed below.</li>
+</ol>
+
+<h2 id="evidence">What the symbols mean</h2>
+<p>Every point on the map carries one of three levels of evidence, and the map draws them differently.</p>
+<div class="ev"><div class="sym card"></div><p><strong>Port on the voyage card</strong>The ship’s Lloyd’s card records her arriving at or sailing from this port on a date when the register has William aboard. This is the strongest evidence on the map. Click a port to see each visit and open the card it came from.</p></div>
+<div class="ev"><div class="sym reg"></div><p><strong>Register only</strong>Only his CRS10 register names this place, as where he joined or left the ship. No voyage card is available for those dates, so any ports in between are unknown.</p></div>
+<div class="ev"><div class="sym inf"></div><p><strong>Last known position</strong>Nothing records a port while he was aboard, often because the engagement lasted only a few days in port. The map shows where the ship’s card last placed her before he joined. It is used only if that was within 45 days.</p></div>
+<div class="ev"><div class="sym line"></div><p><strong>Sea route</strong>The lines between ports are <em>modelled</em>. They follow modern shipping lanes (the open-source <a href="https://github.com/genthalili/searoute-py">searoute</a> network) to give a believable path. They are not the course the ship actually sailed. Wartime convoys in particular often took long detours that the cards don’t record.</p></div>
+<div class="ev"><div class="sym dots"></div><p><strong>Dotted line</strong>This joins the two register places for a voyage with no card. It only shows that he got from one to the other, not how.</p></div>
+
+<h2>What isn’t known</h2>
+<ul>
+  <li><strong>1924 to 1940.</strong> Ten engagements on Bibby Line ships, Cunard’s Carmania and Sycamore have no voyage cards yet, so the map stays empty for those years. Earlier versions of this site showed the Bibby Line’s usual route to Burma for them. That was a reasonable guess, but it was a guess, and it has been taken out.</li>
+  <li><strong>Missing discharge dates.</strong> Where the register gives no discharge date, the app says so instead of showing one.</li>
+  <li><strong>Codes in the register.</strong> Some places are written as codes (“150”, “151”, “P.Lan”) that haven’t been worked out yet. They are shown as written.</li>
+  <li><strong>Ship details.</strong> Year built and tonnage come from secondary sources unless marked “voyage card”, and haven’t yet been checked against Lloyd’s Register.</li>
+  <li><strong>Some card sides are missing</strong>, and a handful of entries on the cards we do have are flagged as uncertain. They’re marked in the app wherever they appear.</li>
+  <li><strong>Before 1918 and after 1951.</strong> Family memory has him going to sea in 1915. The register starts in 1918 and has only one entry after 1951: Rodsley, 1963.</li>
+</ul>
+
+<h2 id="checks">Open questions and corrections</h2>
+<p>These come straight from the checking script, run each time the data is rebuilt (last run <span id="checked">–</span>). Each one is a question for the original documents, not a conclusion.</p>
+<ul class="issues" id="issues"><li>Loading…</li></ul>
+
+<h3>Corrections made after re-reading the cards (November 2026)</h3>
+<p>The checks above caught these. Each was settled by looking at the card photograph again, and the original reading is kept in the transcription notes.</p>
+<table>
+  <tr><th>Card</th><th>Was</th><th>Now</th><th>Why</th></tr>
+  <tr><td>City of Norwich No. 9, second side (Nov 1944)</td><td>Freetown</td><td>Fremantle</td><td>The card reads “Fre”, the same abbreviation it uses for Fremantle elsewhere. Freetown, in West Africa, would have meant crossing two oceans in eight days.</td></tr>
+  <tr><td>City of Rangoon No. 7, second side (Jul 1942)</td><td>Freetown 5 July</td><td>Freetown 15 July</td><td>The “1” runs into the end of the port name. 5 July would mean 3,100 nautical miles in five days.</td></tr>
+  <tr><td>Port list</td><td>Albany, New York</td><td>Albany, Western Australia</td><td>Positioned at the wrong Albany. The card has the ship between Fremantle and Sydney.</td></tr>
+  <tr><td>Register, City of Durban</td><td>Joined 28 Mar 1950</td><td>28 Mar 1951</td><td>Falls between a discharge on 27 March 1951 and the next engagement in April 1951. Kept on record in <a href="https://github.com/pushpingeo/rushton/blob/main/data/corrections.csv">corrections.csv</a>.</td></tr>
+</table>
+<p>One earlier transcription, of a City of Chester card, turned out not to match its photograph at all and was deleted. That’s why every card point on the map links back to the card it came from, so anyone can check the reading for themselves.</p>
+
+<h2>The data</h2>
+<p>All of it is public on <a href="https://github.com/pushpingeo/rushton">GitHub</a>: the register, the transcriptions, the port list, both scripts and the card photographs. To fix something, correct the source file (never the generated <code>data/voyages.js</code>), then run:</p>
+<p><code>python3 build/build_voyages.py &amp;&amp; python3 build/check_voyages.py</code></p>
+
+</main>
+<footer>
+  <div class="wrap">W. J. Rushton — A Life at Sea. With thanks to Elizabeth and Isabelle at the Guildhall Library, Doc Vernon at merchant-navy.net, and Brian Watson at benjidog.co.uk for the vessel photographs. <a href="./">Back to the map</a>.</div>
+</footer>
+
+<script src="data/voyages.js?v=20261129"></script>
+<script src="data/checks.js?v=20261129"></script>
+<script>
+(function(){
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const n={card:0,register:0,inferred:0,none:0}; let pts=0;
+  VOYAGES.forEach(v=>{n[v.route_basis]++; v.waypoints.forEach(w=>{if(w.evidence==='card')pts++;});});
+  const stats=[
+    [VOYAGES.length,'engagements in the register'],
+    [n.card,'with ports from a voyage card'],
+    [n.register+n.inferred,'placed from the register or last known position'],
+    [n.none,'with no route at all yet'],
+    [VOYAGES_META.card_entries.toLocaleString('en-GB'),'card entries transcribed'],
+  ];
+  document.getElementById('stats').innerHTML=stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+  const kinds={dates:'Dates',place:'Place',speed:'Speed',corrected:'Corrected'};
+  document.getElementById('checked').textContent=new Date(CHECKS.checked+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('issues').innerHTML=CHECKS.issues.length?CHECKS.issues.map(i=>
+    `<li><span class="k">${kinds[i.kind]||esc(i.kind)}</span><a href="./#${esc(i.voyage_id)}">${esc(i.ship)}</a>: ${esc(i.text)}</li>`).join(''):'<li>No open questions.</li>';
+})();
+</script>
+</body>
+</html>

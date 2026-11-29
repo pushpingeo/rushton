@@ -8,13 +8,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css" rel="stylesheet">
-<script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
 <style>
 :root{
   /* Identity */
   --ensign:#C8102E;       /* Red Ensign crimson */
   --canton:#012169;       /* Union Jack navy */
   --gold:#C9A227;         /* Naval gold / verified */
+  --brass:#C9A227;        /* used by most components */
 
   /* Surfaces — navy-tinted, not generic dark */
   --ink:#030E1A;          /* Deepest background */
@@ -448,6 +448,61 @@ dl.spec dd{margin:0}
       transform:none !important;
     }
   }
+/* ── Evidence & honesty additions (2026-11) ───────────────── */
+.map-msg{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:4;max-width:min(380px,80vw);background:rgba(4,18,40,.92);border:1px solid rgba(255,255,255,.15);border-left:3px solid var(--brass);border-radius:3px;padding:12px 16px;font-size:12.5px;line-height:1.5;color:var(--lamp-dim)}
+.map-msg b{display:block;color:var(--lamp);font-weight:500;margin-bottom:3px}
+.map-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:40px;text-align:center;font-size:13px;color:var(--lamp-dim);background:var(--ink)}
+.leg-link{color:var(--brass);text-decoration:none;border-left:1px solid var(--hair);padding-left:12px}
+.leg-link:hover{color:#fff}
+.nav-filter{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:4px;font-family:"IBM Plex Mono",monospace;font-size:8.5px;letter-spacing:.06em;color:var(--lamp-dim);cursor:pointer;white-space:nowrap}
+.nav-filter input{margin:0;accent-color:var(--brass)}
+.masthead-btns a.about-btn{text-decoration:none}
+.basis{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:2px;margin-bottom:12px;border:1px solid}
+.basis-card{color:var(--brass);border-color:rgba(201,162,39,.5);background:rgba(201,162,39,.08)}
+.basis-register,.basis-inferred{color:#E6EEF5;border-color:rgba(255,255,255,.3)}
+.basis-none{color:var(--lamp-dim);border-color:rgba(255,255,255,.18);border-style:dashed}
+.lede{font-size:13px;line-height:1.55;margin:0 0 14px;color:var(--lamp)}
+.small{font-size:11.5px;line-height:1.55;color:var(--lamp-dim);margin:0 0 10px}
+.src-foot{font-size:10.5px;line-height:1.5;color:rgba(168,196,216,.7);margin-top:18px;padding-top:10px;border-top:1px solid var(--hair)}
+.card a{color:var(--brass)}
+.bg-note{border-left:2px solid var(--duster);padding-left:11px;margin-top:14px}
+.bg-note p{font-size:12px;line-height:1.55;color:var(--lamp);margin:0 0 3px}
+.src{display:block;font-family:"IBM Plex Mono",monospace;font-size:8.5px;letter-spacing:.05em;color:var(--lamp-dim)}
+.plate-tabs{display:flex;height:30px;background:#0B1922;border-top:1px solid var(--hair);flex-shrink:0}
+.plate-tabs button{flex:1;padding:0 6px;border-right:1px solid rgba(10,20,28,.4);background:rgba(10,20,28,.55);color:var(--lamp-dim);font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border-top:2px solid transparent}
+.plate-tabs button.on{background:rgba(201,162,39,.18);color:var(--brass);border-top-color:var(--brass)}
+.plate-main img{opacity:0}
+.pip.ev-card{background:var(--brass)}
+.pip.ev-reg{background:#fff;border:1.5px solid var(--brass)}
+.pip.ev-inf{background:transparent;border:1.5px solid var(--brass)}
+.chip.ev-card{color:var(--brass);border-color:rgba(201,162,39,.5)}
+.chip.ev-reg,.chip.ev-inf{color:#E6EEF5;border-color:rgba(255,255,255,.35)}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{font-size:11.5px;line-height:1.5;padding:6px 0 6px 18px;position:relative;color:var(--lamp-dim);border-bottom:1px dashed rgba(255,255,255,.06)}
+.checks li::before{position:absolute;left:0;top:6px;font-size:11px}
+.checks li.flag::before{content:"?";color:var(--brass);font-weight:600}
+.checks li.fix::before{content:"\270E";color:var(--lamp-dim)}
+.tl-seg{padding:0}
+.tl-seg.basis-none{background:rgba(10,20,28,.22);border-style:dashed}
+.tl-seg.basis-none b{color:rgba(255,255,255,.6)}
+.pp{font-family:"IBM Plex Sans",sans-serif;font-size:12px;color:#071628}
+.pp strong{display:block;font-size:13px}
+.pp-ev{display:inline-block;font-size:9px;text-transform:uppercase;letter-spacing:.1em;margin:2px 0 4px;padding:1px 5px;border-radius:2px;border:1px solid #9a7b14;color:#7a5f0a}
+.pp-ev.ev-reg,.pp-ev.ev-inf{border-color:#567;color:#345}
+.pp ul{margin:2px 0 0;padding-left:15px}
+.pp li{margin:2px 0;line-height:1.35}
+.pp a{color:#012169}
+.pp-src{color:#567}
+.pp-unc{color:#a33;font-size:10px}
+.pp-note{margin:6px 0 0;font-size:11px;color:#456;line-height:1.4}
+@media (max-width:600px){
+  .masthead-btns{flex-direction:row;flex-wrap:wrap;gap:5px}
+  .masthead-btns .pouch-btn{margin-top:0}
+  .masthead .ensign{display:none}
+  .topbar{gap:6px}
+  .panel{max-height:36vh}
+  .map-msg{top:38%}
+}
 </style>
 </head>
 <body>
@@ -468,7 +523,7 @@ dl.spec dd{margin:0}
         <span class="eyebrow">Red Ensign · Discharge No. 866848</span>
       </div>
       <h1>William James<br><em>Rushton</em></h1>
-      <p class="sub">Born Birkenhead, 19 October 1900. Forty-five years at sea, traced port by port from the CRS10 card, Lloyd's voyage records, and the Guildhall Library voyage cards.</p>
+      <p class="sub">Born Birkenhead, 19 October 1900. Forty-five years of recorded service at sea, traced from his CRS10 register and the Lloyd's voyage record cards held at the Guildhall Library.</p>
     </header>
 
     <!-- Masthead buttons — outside pointer-events:none header -->
@@ -486,30 +541,40 @@ dl.spec dd{margin:0}
         </svg>
         About
       </button>
+      <a class="about-btn" href="method.html">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0">
+          <path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h8M8 8h4"/>
+        </svg>
+        Sources &amp; method
+      </a>
     </div>
 
     <div class="map-nav">
       <button class="nav-btn" id="prevBtn" onclick="navigate(-1)">◀ Prev</button>
       <div class="nav-info">
-        <span class="nav-counter" id="navCounter">1 / 23</span>
-        <span class="nav-ship" id="navShip">SS Ortega</span>
+        <span class="nav-counter" id="navCounter">&nbsp;</span>
+        <span class="nav-ship" id="navShip">&nbsp;</span>
+        <label class="nav-filter"><input type="checkbox" onchange="setRoutesOnly(this.checked)"> only voyages with a route</label>
       </div>
       <button class="nav-btn" id="nextBtn" onclick="navigate(1)">Next ▶</button>
     </div>
   </div>
 
+  <div id="mapMsg" class="map-msg" hidden></div>
+
   <div class="legend">
-    <div class="leg-item"><div class="leg-dot" style="background:#C9A227"></div>Verified port</div>
-    <div class="leg-item"><div class="leg-line" style="background:#C9A227;height:3px"></div>Confirmed route</div>
-    <div class="leg-item"><div class="leg-dot" style="background:transparent;border:2px solid #C9A227"></div>Assumed port</div>
-    <div class="leg-item"><div style="width:20px;height:0;border-top:2px dashed #C9A227"></div>Assumed route</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#C9A227"></div>Port on voyage card</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#fff;border:2px solid #C9A227"></div>Register only</div>
+    <div class="leg-item"><div class="leg-dot" style="background:transparent;border:2px solid #C9A227"></div>Last known position</div>
+    <div class="leg-item"><div class="leg-line" style="background:#C9A227;height:2px"></div>Modelled sea route</div>
+    <a class="leg-item leg-link" href="method.html">How this was built →</a>
   </div>
 
   <section class="panel">
-    <div class="tabs" role="tablist">
-      <button class="tab active" data-pane="vessel" onclick="switchTab(this)">Vessel</button>
-      <button class="tab" data-pane="voyage" onclick="switchTab(this)">Voyage</button>
-      <button class="tab" data-pane="context" onclick="switchTab(this)">Context</button>
+    <div class="tabs" role="tablist" aria-label="Voyage details">
+      <button class="tab active" role="tab" aria-selected="true" data-pane="vessel" onclick="switchTab(this)">Vessel</button>
+      <button class="tab" role="tab" aria-selected="false" data-pane="voyage" onclick="switchTab(this)">Voyage</button>
+      <button class="tab" role="tab" aria-selected="false" data-pane="context" onclick="switchTab(this)">Context</button>
     </div>
     <div class="card" id="pane"></div>
   </section>
@@ -533,294 +598,313 @@ dl.spec dd{margin:0}
       <span class="year-out" id="yearOut">1918</span>
     </div>
   </div>
-  <div class="field" id="field" role="slider" tabindex="0" aria-label="Timeline">
+  <div class="field" id="field" aria-label="Timeline of engagements">
     <div class="tl-scale" id="tlScale"></div>
     <div class="tl-head" id="tlHead"></div>
-    <span class="tl-hint">← → keys · click voyage · scroll to browse</span>
+    <span class="tl-hint">← → keys · click a ship · faded = no route recorded</span>
   </div>
 </div>
 
-<!-- ?v= is a manual cache-buster: bump it to today's date whenever
-     data/voyages.js or data/context.js changes, so returning visitors'
-     browsers don't keep serving a stale cached copy of the data. -->
-<script src="data/voyages.js?v=20260901"></script>
-<script src="data/context.js?v=20260901"></script>
+<!-- ?v= is a cache-buster: bump it whenever the build re-generates the data,
+     so returning visitors don't keep a stale cached copy. -->
+<script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
+<script src="data/voyages.js?v=20261129"></script>
+<script src="data/checks.js?v=20261129"></script>
+<script src="data/context.js?v=20261129"></script>
 <script>
 // ============================================================
-// DATA
+// HELPERS
 // ============================================================
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fmtDate(s){
+  if(!s) return null;
+  const d=new Date(s+'T00:00:00');
+  return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+}
+function daysBetween(a,b){ if(!a||!b) return null; return Math.round((new Date(b)-new Date(a))/86400000); }
+const EVIDENCE={
+  card:    {label:'Voyage card',        short:'Card',     cls:'ev-card'},
+  register:{label:'CRS10 register only',short:'Register', cls:'ev-reg'},
+  inferred:{label:'Last known position',short:'Inferred', cls:'ev-inf'}
+};
+const BASIS={
+  card:    'Ports from the ship’s voyage card',
+  register:'Places from the CRS10 register only',
+  inferred:'Ship’s last known position',
+  none:    'No route recorded'
+};
+const VISIT={arrival:'Arrived',sailing:'Sailed',transit:'Passed through',engaged:'Engaged',discharged:'Discharged',joined:'Joined (register)',left:'Left (register)'};
+// Places the register writes as unresolved codes (e.g. "150") are shown as written.
+function placeText(p){ if(!p) return '—'; return /^\d+$/.test(p)?`“${esc(p)}” (code in the register, not yet identified)`:esc(p); }
 
 // ============================================================
-// MAP
+// MAP (optional: everything else works without it)
 // ============================================================
-const map = new maplibregl.Map({
-  container:'map',
-  style:'https://api.maptiler.com/maps/ocean/style.json?key=7iSgn9D2xSqHOLiUqEoU',
-  center:[20,25],zoom:2.2,minZoom:1.5,maxZoom:14
-});
-// Navigation controls hidden — keyboard arrows used for voyage navigation instead
+let map=null, mapReady=false, popup=null;
+let curIdx=0, curPane='vessel', routesOnly=false;
+const mapMsg=document.getElementById('mapMsg');
+function showMapMsg(html){ mapMsg.innerHTML=html; mapMsg.hidden=!html; }
 
-let curIdx=0, curPane='vessel', mapReady=false;
-let popup=null;
+try{
+  if(typeof maplibregl==='undefined') throw new Error('map library did not load');
+  map=new maplibregl.Map({
+    container:'map',
+    style:'https://api.maptiler.com/maps/ocean/style.json?key=7iSgn9D2xSqHOLiUqEoU',
+    center:[20,25],zoom:2.2,minZoom:window.innerWidth<=600?-0.5:1.5,maxZoom:14
+  });
+  map.on('load',onMapLoad);
+  map.on('error',e=>console.warn('map:',e&&e.error&&e.error.message));
+}catch(err){
+  console.warn('Map unavailable:',err);
+  map=null;
+  document.body.classList.add('no-map');
+  document.getElementById('map').innerHTML='<div class="map-fallback">The map could not be shown in this browser (it needs WebGL). Everything else on the page still works.</div>';
+}
 
-map.on('load',()=>{
+function onMapLoad(){
   mapReady=true;
-  map.addSource('rv',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
-  map.addSource('ra',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
-  map.addSource('pts',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
-
-  map.addLayer({id:'route-v',type:'line',source:'rv',paint:{'line-color':'#C9A227','line-width':2.8,'line-opacity':1.0}});
-  map.addLayer({id:'route-a',type:'line',source:'ra',paint:{'line-color':'#C9A227','line-width':2.8,'line-opacity':1.0,'line-dasharray':[6,5]}});
-  map.addLayer({id:'pts-a',type:'circle',source:'pts',filter:['==',['get','v'],false],paint:{'circle-radius':4,'circle-color':'transparent','circle-stroke-width':1.8,'circle-stroke-color':'#C9A227'}});
-  map.addLayer({id:'pts-v',type:'circle',source:'pts',filter:['==',['get','v'],true],paint:{'circle-radius':5,'circle-color':'#C9A227','circle-stroke-width':2,'circle-stroke-color':'rgba(10,20,28,.8)'}});
-  map.addLayer({id:'pt-labels',type:'symbol',source:'pts',layout:{'text-field':['get','p'],'text-font':['Noto Sans Regular'],'text-size':10,'text-offset':[0,-1.4],'text-anchor':'bottom','text-optional':true,'text-allow-overlap':false},paint:{'text-color':'#012169','text-opacity':1.0,'text-halo-color':'rgba(255,255,255,0.9)','text-halo-width':2.0}});
-
-  ['pts-v','pts-a'].forEach(lid=>{
-    map.on('click',lid,e=>{
-      const p=e.features[0].properties;
-      if(popup) popup.remove();
-      popup=new maplibregl.Popup({closeButton:true,maxWidth:'220px'})
-        .setLngLat(e.lngLat)
-        .setHTML(`<div style="font-family:'IBM Plex Sans',sans-serif;font-size:12px;color:#071628"><strong>${p.p}</strong><br><span style="font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:${p.v?'#C9A227':'#5A8A6A'}">${p.v?'✓ Verified':'~ Assumed'}</span>${p.n?`<p style="margin:5px 0 0;font-size:11px;color:#555">${p.n}</p>`:''}</div>`)
-        .addTo(map);
-    });
+  map.addSource('legs-card',{type:'geojson',data:fc([])});
+  map.addSource('legs-reg',{type:'geojson',data:fc([])});
+  map.addSource('pts',{type:'geojson',data:fc([])});
+  map.addLayer({id:'legs-card',type:'line',source:'legs-card',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#C9A227','line-width':2.4,'line-opacity':.95}});
+  map.addLayer({id:'legs-reg',type:'line',source:'legs-reg',layout:{'line-cap':'round'},paint:{'line-color':'#C9A227','line-width':2,'line-opacity':.8,'line-dasharray':[0.5,2.5]}});
+  map.addLayer({id:'pts-card',type:'circle',source:'pts',filter:['==',['get','e'],'card'],paint:{'circle-radius':5,'circle-color':'#C9A227','circle-stroke-width':2,'circle-stroke-color':'rgba(10,20,28,.85)'}});
+  map.addLayer({id:'pts-reg',type:'circle',source:'pts',filter:['==',['get','e'],'register'],paint:{'circle-radius':5,'circle-color':'rgba(255,255,255,.9)','circle-stroke-width':2.2,'circle-stroke-color':'#C9A227'}});
+  map.addLayer({id:'pts-inf',type:'circle',source:'pts',filter:['==',['get','e'],'inferred'],paint:{'circle-radius':6,'circle-color':'rgba(0,0,0,0)','circle-stroke-width':2,'circle-stroke-color':'#C9A227','circle-stroke-opacity':.9}});
+  map.addLayer({id:'pt-labels',type:'symbol',source:'pts',layout:{'text-field':['get','p'],'text-font':['Noto Sans Regular'],'text-size':10,'text-offset':[0,-1.4],'text-anchor':'bottom','text-optional':true},paint:{'text-color':'#012169','text-halo-color':'rgba(255,255,255,0.9)','text-halo-width':2}});
+  ['pts-card','pts-reg','pts-inf'].forEach(lid=>{
+    map.on('click',lid,e=>openPortPopup(e.features[0].properties.k,e.lngLat));
     map.on('mouseenter',lid,()=>map.getCanvas().style.cursor='pointer');
     map.on('mouseleave',lid,()=>map.getCanvas().style.cursor='');
   });
+  drawVoyage(curIdx);
+}
+const fc=f=>({type:'FeatureCollection',features:f});
 
-  drawVoyage(0);
-});
-
-// ── Route drawing — uses pre-computed maritime routes ──────
-// route_legs pre-computed by searoute (Eurostat maritime network)
-function drawVoyage(idx){
-  const v=VOYAGES[idx], wps=v.waypoints, legs=v.route_legs||[];
-  const vseg=[],aseg=[];
-
-  // route_legs always connects consecutive waypoints (from_idx, from_idx+1) —
-  // index by from_idx so we can tell, per gap between two consecutive
-  // waypoints, whether a pre-computed searoute path exists for it.
-  const legByFromIdx=new Map();
-  legs.forEach(leg=>legByFromIdx.set(leg.from_idx,leg));
-
-  for(let i=0;i<wps.length-1;i++){
-    const a=wps[i],b=wps[i+1];
-    const leg=legByFromIdx.get(i);
-    if(leg && leg.coords && leg.coords.length>=2 && leg.to_idx===i+1){
-      // Precise pre-computed maritime route for this specific gap
-      const seg={type:'Feature',geometry:{type:'LineString',coordinates:leg.coords},properties:{}};
-      (leg.verified?vseg:aseg).push(seg);
-    }else{
-      // No pre-computed route for this gap (e.g. a waypoint was inserted or
-      // removed here since the route was last computed) — straight line
-      // until someone re-runs the router for this voyage.
-      const seg={type:'Feature',geometry:{type:'LineString',coordinates:[[a.lon,a.lat],[b.lon,b.lat]]},properties:{}};
-      (a.verified&&b.verified?vseg:aseg).push(seg);
-    }
-  }
-
-  map.getSource('rv').setData({type:'FeatureCollection',features:vseg});
-  map.getSource('ra').setData({type:'FeatureCollection',features:aseg});
-  // Merge waypoints that share a coordinate (e.g. a ship calling at the same
-  // port more than once in one voyage) into a single marker, so every visit
-  // is listed in its popup instead of silently overlapping and hiding all
-  // but the last-drawn one.
-  const byCoord=new Map();
-  wps.forEach(w=>{
-    const key=w.lon+','+w.lat;
-    if(!byCoord.has(key)) byCoord.set(key,{port:w.port,lon:w.lon,lat:w.lat,verified:false,notes:[]});
-    const entry=byCoord.get(key);
-    if(w.verified) entry.verified=true;
-    if(w.note) entry.notes.push(w.note);
+// Waypoints that share a port within one voyage become one marker listing every visit.
+function markersFor(v){
+  const byPort=new Map();
+  v.waypoints.forEach(w=>{
+    if(!byPort.has(w.port_id)) byPort.set(w.port_id,{port:w.port,lon:w.lon,lat:w.lat,evidence:w.evidence,visits:[]});
+    const m=byPort.get(w.port_id);
+    m.visits.push(...w.visits);
+    if(w.evidence==='card') m.evidence='card';
   });
-  map.getSource('pts').setData({type:'FeatureCollection',features:[...byCoord.values()].map(w=>({
-    type:'Feature',geometry:{type:'Point',coordinates:[w.lon,w.lat]},
-    properties:{p:w.port,v:w.verified,n:w.notes.join(' · ')}
-  }))});
+  return byPort;
+}
 
-  if(wps.length>1){
-    const lons=wps.map(w=>w.lon),lats=wps.map(w=>w.lat);
-    const pl=Math.max(5,(Math.max(...lons)-Math.min(...lons))*.2);
-    const pb=Math.max(5,(Math.max(...lats)-Math.min(...lats))*.2);
-    try{map.fitBounds([[Math.min(...lons)-pl,Math.min(...lats)-pb],[Math.max(...lons)+pl,Math.max(...lats)+pb]],
-      {padding:80,maxZoom:8,animate:true,duration:900});}catch(e){}
-  }else if(wps.length===1){map.flyTo({center:[wps[0].lon,wps[0].lat],zoom:5});}
+function drawVoyage(idx){
+  const v=VOYAGES[idx];
+  if(popup){popup.remove();popup=null;}
+  showMapMsg(v.route_basis==='none'
+    ? `<b>No route for this engagement</b>No voyage card for ${esc(v.ship)} has been found, and the register gives no place${v.engagement_place||v.discharge_place?' that can be located':''}. Only the dates are known.`
+    : '');
+  if(!mapReady) return;
+  const card=[],reg=[];
+  v.legs.forEach(l=>{
+    const f={type:'Feature',geometry:{type:'LineString',coordinates:l.coords},properties:{}};
+    (v.route_basis==='card'?card:reg).push(f);
+  });
+  map.getSource('legs-card').setData(fc(card));
+  map.getSource('legs-reg').setData(fc(reg));
+  const ms=markersFor(v);
+  map.getSource('pts').setData(fc([...ms.entries()].map(([k,m])=>({
+    type:'Feature',geometry:{type:'Point',coordinates:[m.lon,m.lat]},properties:{k,p:m.port,e:m.evidence}
+  }))));
+  const pts=v.legs.flatMap(l=>l.coords).concat(v.waypoints.map(w=>[w.lon,w.lat]));
+  if(pts.length>1){
+    const lons=pts.map(p=>p[0]),lats=pts.map(p=>p[1]);
+    try{map.fitBounds([[Math.min(...lons),Math.min(...lats)],[Math.max(...lons),Math.max(...lats)]],
+      {padding:fitPadding(),maxZoom:6,duration:900});}catch(e){}
+  }else if(pts.length===1){
+    map.flyTo({center:pts[0],zoom:5,duration:900});
+  }else{
+    map.flyTo({center:[-3,48],zoom:2.6,duration:900});
+  }
+}
+// Fit routes into the part of the map that isn't covered by the header or panel.
+function fitPadding(){
+  const H=window.innerHeight, W=window.innerWidth;
+  const stage=document.querySelector('.stage').getBoundingClientRect();
+  const r=s=>document.querySelector(s)?.getBoundingClientRect();
+  if(W<=900){
+    const top=Math.max(r('.topbar').bottom,0)-stage.top+16;
+    const bottom=stage.bottom-Math.min(r('.panel').top,stage.bottom)+16;
+    const pad={top,bottom,left:24,right:24};
+    return (top+bottom<stage.height-60)?pad:{top:20,bottom:20,left:20,right:20};
+  }
+  return {top:100,bottom:90,left:Math.min(r('.masthead').right+20,W*0.35),right:W-r('.panel').left+20};
+}
+
+function openPortPopup(key,lngLat){
+  const v=VOYAGES[curIdx], m=markersFor(v).get(key);
+  if(!m) return;
+  const ev=EVIDENCE[m.evidence];
+  const rows=m.visits.map(x=>{
+    const when=x.date?fmtDate(x.date):'';
+    const src=x.card?` <a href="#" class="pp-card" data-card="${esc(x.card)}">card entry ${x.seq}</a>`:(x.register_text?` <span class="pp-src">register: “${esc(x.register_text)}”</span>`:'');
+    return `<li>${VISIT[x.type]||esc(x.type)} ${esc(when)}${x.uncertain?' <span class="pp-unc">reading uncertain</span>':''}${src}</li>`;
+  }).join('');
+  const extra=m.evidence==='inferred'?'<p class="pp-note">Nothing records a port while he was aboard. This is where the ship’s card last places her before he joined.</p>':
+              m.evidence==='register'?'<p class="pp-note">Named in his CRS10 register. No voyage card places the ship here on these dates.</p>':'';
+  if(popup) popup.remove();
+  popup=new maplibregl.Popup({closeButton:true,maxWidth:'260px'}).setLngLat(lngLat)
+    .setHTML(`<div class="pp"><strong>${esc(m.port)}</strong><span class="pp-ev ${ev.cls}">${ev.label}</span><ul>${rows}</ul>${extra}</div>`)
+    .addTo(map);
+  popup.getElement().querySelectorAll('.pp-card').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openCard(a.dataset.card);}));
+}
+function openCard(file){
+  const v=VOYAGES[curIdx]; const c=v.card_images.find(c=>c.file===file);
+  openLb(c?c.src:'https://raw.githubusercontent.com/pushpingeo/rushton/refs/heads/main/voyagecards/'+file);
 }
 
 // ============================================================
-// STATE
+// STATE & NAVIGATION
 // ============================================================
-function showVoyage(idx){
+function showVoyage(idx,fromHash){
   curIdx=idx;
   const v=VOYAGES[idx];
-  const yr=(v.engagement_date||v.discharge_date||'1918').slice(0,4);
-  document.getElementById('yearOut').textContent=yr;
-  updateHead(v.engagement_date||v.discharge_date);
+  const d=v.engagement_date||v.discharge_date;
+  document.getElementById('yearOut').textContent=d.slice(0,4);
+  updateHead(d);
   document.getElementById('navCounter').textContent=`${idx+1} / ${VOYAGES.length}`;
   document.getElementById('navShip').textContent=v.ship;
-  document.getElementById('prevBtn').disabled=idx===0;
-  document.getElementById('nextBtn').disabled=idx===VOYAGES.length-1;
+  document.getElementById('prevBtn').disabled=step(-1)===null;
+  document.getElementById('nextBtn').disabled=step(1)===null;
   document.querySelectorAll('.tl-seg').forEach((s,i)=>s.classList.toggle('active',i===idx));
-  const pct=Math.max(0,Math.min(100,(parseFloat(yr)-1918)/46*100));
-  document.getElementById('tlHead').style.left=pct+'%';
   document.querySelectorAll('.tl-seg')[idx]?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
-  if(popup){popup.remove();popup=null;}
   renderPane(curPane);
-  if(mapReady) drawVoyage(idx);
+  drawVoyage(idx);
+  if(!fromHash) history.replaceState(null,'','#'+v.id);
+}
+function step(d){
+  for(let n=curIdx+d;n>=0&&n<VOYAGES.length;n+=d){
+    if(!routesOnly||VOYAGES[n].route_basis!=='none') return n;
+  }
+  return null;
+}
+function navigate(d){const n=step(d); if(n!==null) showVoyage(n);}
+function setRoutesOnly(on){
+  routesOnly=on;
+  if(on&&VOYAGES[curIdx].route_basis==='none'){ const n=step(1)??step(-1); if(n!==null) return showVoyage(n); }
+  showVoyage(curIdx);
 }
 
-function navigate(d){const n=curIdx+d;if(n>=0&&n<VOYAGES.length)showVoyage(n);}
-
 document.addEventListener('keydown',e=>{
+  if(document.querySelector('.about-overlay.open,.pouch-overlay.open,.lightbox.open')) { if(e.key==='Escape') closeLb(); return; }
   if(e.key==='ArrowLeft') navigate(-1);
   if(e.key==='ArrowRight') navigate(1);
   if(e.key==='Escape') closeLb();
 });
-
-document.getElementById('field').addEventListener('click',e=>{
-  const r=document.getElementById('field').getBoundingClientRect();
-  const pct=(e.clientX-r.left)/r.width;
-  showVoyage(Math.max(0,Math.min(VOYAGES.length-1,Math.round(pct*(VOYAGES.length-1)))));
+window.addEventListener('hashchange',()=>{
+  const i=VOYAGES.findIndex(v=>'#'+v.id===location.hash);
+  if(i>=0&&i!==curIdx) showVoyage(i,true);
 });
 
 // ============================================================
 // TABS
 // ============================================================
 function switchTab(btn){
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  btn.classList.add('active');
+  document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.setAttribute('aria-selected','false');});
+  btn.classList.add('active'); btn.setAttribute('aria-selected','true');
   curPane=btn.dataset.pane;
   renderPane(curPane);
 }
 function renderPane(pane){
-  const v=VOYAGES[curIdx];
-  const el=document.getElementById('pane');
-  if(pane==='vessel') el.innerHTML=renderVessel(v);
-  else if(pane==='voyage') el.innerHTML=renderVoyage(v);
-  else el.innerHTML=renderContext();
+  const v=VOYAGES[curIdx], el=document.getElementById('pane');
+  el.innerHTML = pane==='vessel'?renderVessel(v): pane==='voyage'?renderVoyage(v): renderContext();
+  el.scrollTop=0;
 }
 
 // ============================================================
 // VESSEL PANE
 // ============================================================
-function fmtDate(s){
-  if(!s) return '—';
-  const d=new Date(s+'T00:00:00');
-  return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-}
-function daysBetween(a,b){
-  if(!a||!b) return null;
-  return Math.round((new Date(b)-new Date(a))/86400000);
-}
-
-// Gallery state per voyage
 const galState={};
-
-function renderVessel(v){
-  const auth=v.authoritative_discharge;
-  const days=daysBetween(v.engagement_date,v.discharge_date);
-  const vesselImg=v.vessel_img||null;
-  const cardImgs=v.card_images||[];
-  const gid='g'+curIdx;
-  galState[gid]=galState[gid]||0;
-
-  // ── Image gallery ──────────────────────────────────────────
-  // First image is always the vessel photo (if available)
-  // Then voyage card images follow as toggleable tabs
-  const allImgs=[];
-  if(vesselImg) allImgs.push({src:vesselImg, label:'Vessel', type:'vessel'});
-  cardImgs.forEach((src,i)=>allImgs.push({src, label:'Card '+(i+1), type:'card'}));
-
-  let plateHtml='';
-  if(allImgs.length>0){
-    // Main image viewer
-    const mains=allImgs.map((img,i)=>`<img src="${img.src}" alt="${img.label}"
-      id="${gid}m${i}"
-      style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:${i===0?1:0};transition:opacity .25s"
-      onerror="this.style.display='none'">`).join('');
-
-    // Tab strip — vessel tab + card tabs
-    let tabs='';
-    if(allImgs.length>1){
-      tabs=allImgs.map((img,i)=>`
-        <button id="${gid}t${i}" onclick="setCard('${gid}',${i})"
-          style="flex:1;padding:0 6px;border:0;border-right:1px solid rgba(10,20,28,.4);
-          background:${i===0?'rgba(201,162,39,.18)':'rgba(10,20,28,.55)'};
-          color:${i===0?'var(--brass)':'var(--lamp-dim)'};
-          font-family:IBM Plex Mono,monospace;font-size:9px;letter-spacing:.1em;
-          text-transform:uppercase;cursor:pointer;transition:background .15s;white-space:nowrap;
-          border-top:${i===0?'2px solid var(--brass)':'2px solid transparent'}">
-          ${img.type==='vessel'?'🚢 Ship':img.label}
-        </button>`).join('');
-    }
-
-    plateHtml=`<div class="plate" id="${gid}" style="aspect-ratio:unset">
-      <div class="plate-main" style="aspect-ratio:4/3"
-           onclick="openLb(document.getElementById('${gid}m'+getActiveCard('${gid}'))?.src)">
-        ${mains}
-        <span class="slot">${v.ship_no?'ON '+v.ship_no:"Lloyd's VRC"}</span>
-        <span class="expand-hint">↗ expand</span>
-      </div>
-      ${allImgs.length>1?`<div style="display:flex;height:30px;background:#0B1922;border-top:1px solid var(--hair);flex-shrink:0">${tabs}</div>`:''}
-    </div>`;
-  }else{
-    plateHtml=`<div class="plate"><div class="no-card">
-      <svg viewBox="0 0 24 24"><path d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2z"/></svg>
-      <span>No images available</span></div></div>`;
-  }
-
-  const auth_badge=`<div class="auth-badge ${auth?'auth-ok':'auth-warn'}">${auth?'✓ Authoritative discharge':'⚠ No authoritative discharge'}</div>`;
-  const flagHtml=v.flag?`<div class="note" style="margin:0 0 12px;border-color:var(--brass)">${v.flag}</div>`:'';
-  const disPlace=v.discharged.includes(',')?v.discharged.split(',').slice(1).join(',').trim():v.discharged;
-  const engPlace=v.engaged.includes(',')?v.engaged.split(',').slice(1).join(',').trim():v.engaged;
-
-  return `<h2>${v.ship}</h2>
-<p class="ident">${v.line}${v.ship_no?' · ON '+v.ship_no:''}</p>
-${flagHtml}
-${plateHtml}
-${auth_badge}
-<dl class="spec">
-  <dt>Engaged</dt><dd>${fmtDate(v.engagement_date)||'—'}</dd>
-  <dt>Place</dt><dd>${engPlace||'—'}</dd>
-  <dt>Discharged</dt><dd>${fmtDate(v.discharge_date)||'—'}</dd>
-  <dt>Place</dt><dd>${disPlace||'—'}</dd>
-  ${days?`<dt>Duration</dt><dd>${days} days</dd>`:''}
-  <dt>Rank</dt><dd>${v.rank}</dd>
-  ${v.built&&v.built!=='Unknown'?`<dt>Built</dt><dd>${v.built}</dd>`:''}
-  ${v.tons&&v.tons!=='Unknown'?`<dt>Tonnage</dt><dd>${v.tons}</dd>`:''}
-</dl>
-${v.note?`<p class="note">${v.note}</p>`:''}`;
+function basisBadge(v){
+  return `<div class="basis basis-${v.route_basis}">${BASIS[v.route_basis]}</div>`;
 }
-
+function summary(v){
+  const role=v.rank?` as ${esc(v.rank)}`:'';
+  const joined=v.engagement_date?`Joined ${esc(v.ship)} on ${fmtDate(v.engagement_date)}${v.engagement_place&&!/^unknown$/i.test(v.engagement_place)&&!/^\d+$/.test(v.engagement_place)?' at '+esc(v.engagement_place.replace(/^Unknown \((.*)\)$/,'$1 (?)')):''}${role}.`
+    :`The register gives no date for joining ${esc(v.ship)}.`;
+  let left='';
+  if(v.discharge_status==='recorded') left=` Discharged ${fmtDate(v.discharge_date)}${v.discharge_place&&!/^unknown$/i.test(v.discharge_place)&&!/^\d+$/.test(v.discharge_place)?' at '+esc(v.discharge_place.replace(/^Unknown \((.*)\)$/,'$1 (?)')):''}.`;
+  else if(v.discharge_status==='placeholder') left=` No discharge date is recorded; the register carries the next engagement date (${fmtDate(v.discharge_date)}).`;
+  return `<p class="lede">${joined}${left}</p>`;
+}
+function renderVessel(v){
+  const gid='g'+curIdx; galState[gid]=galState[gid]||0;
+  const imgs=[];
+  if(v.vessel_img) imgs.push({src:v.vessel_img,label:'Ship'});
+  v.card_images.forEach(c=>imgs.push({src:c.src,label:`Card ${c.card} · ${c.side}`}));
+  let plate='';
+  if(imgs.length){
+    const mains=imgs.map((m,i)=>`<img src="${m.src}" alt="${esc(m.label)}" id="${gid}m${i}" loading="lazy" style="opacity:${i===0?1:0}" onerror="this.style.display='none'">`).join('');
+    const tabs=imgs.length>1?`<div class="plate-tabs">${imgs.map((m,i)=>`<button id="${gid}t${i}" class="${i===0?'on':''}" onclick="setCard('${gid}',${i})">${esc(m.label)}</button>`).join('')}</div>`:'';
+    plate=`<div class="plate" id="${gid}" style="aspect-ratio:unset"><div class="plate-main" style="aspect-ratio:4/3" onclick="openLb(document.getElementById('${gid}m'+(galState['${gid}']||0))?.src)">${mains}<span class="slot">ON ${esc(v.ship_no)}</span><span class="expand-hint">↗ expand</span></div>${tabs}</div>`;
+  }
+  const days=v.discharge_status==='recorded'?daysBetween(v.engagement_date,v.discharge_date):null;
+  const notes=v.notes.map(n=>`<div class="bg-note"><p>${esc(n.text)}</p><span class="src">${esc(n.basis)}</span></div>`).join('');
+  return `<h2>${esc(v.ship)}</h2>
+<p class="ident">${esc(v.line||'Line not recorded')} · ON ${esc(v.ship_no)}</p>
+${basisBadge(v)}
+${summary(v)}
+${plate}
+<dl class="spec">
+  <dt>Joined</dt><dd>${fmtDate(v.engagement_date)||'Not recorded'}</dd>
+  <dt>Place</dt><dd>${placeText(v.engagement_place)}</dd>
+  <dt>Left</dt><dd>${v.discharge_status==='recorded'?fmtDate(v.discharge_date):v.discharge_status==='placeholder'?'Not recorded':'Not recorded'}</dd>
+  <dt>Place</dt><dd>${placeText(v.discharge_place)}</dd>
+  ${days?`<dt>Aboard</dt><dd>${days} days</dd>`:''}
+  <dt>Rank</dt><dd>${esc(v.rank)||'Not recorded'}</dd>
+  ${v.trade?`<dt>Trade</dt><dd>${esc(v.trade)}</dd>`:''}
+  ${v.built?`<dt>Built</dt><dd>${esc(v.built)}</dd>`:''}
+  ${v.tons?`<dt>Tonnage</dt><dd>${esc(v.tons)}</dd>`:''}
+</dl>
+${notes}
+<p class="src-foot">Joined/left from his CRS10 register (row ${v.register_row}). Ship details not marked “voyage card” are from secondary sources and not yet checked. <a href="method.html#evidence">How this was built</a></p>`;
+}
 function setCard(gid,idx){
   galState[gid]=idx;
   document.querySelectorAll(`[id^="${gid}m"]`).forEach((img,i)=>img.style.opacity=i===idx?'1':'0');
-  document.querySelectorAll(`[id^="${gid}t"]`).forEach((btn,i)=>{
-    const active=i===idx;
-    btn.style.background=active?'rgba(201,162,39,.18)':'rgba(10,20,28,.55)';
-    btn.style.color=active?'var(--brass)':'var(--lamp-dim)';
-    btn.style.borderTop=active?'2px solid var(--brass)':'2px solid transparent';
-  });
+  document.querySelectorAll(`[id^="${gid}t"]`).forEach((b,i)=>b.classList.toggle('on',i===idx));
 }
-function getActiveCard(gid){return galState[gid]||0;}
 
 // ============================================================
 // VOYAGE PANE
 // ============================================================
 function renderVoyage(v){
-  const wps=v.waypoints;
-  const vc=wps.filter(w=>w.verified).length, ac=wps.length-vc;
-  const calls=wps.map(w=>`<li>
-    <div class="pip ${w.verified?'pip-v':'pip-a'}"></div>
-    <span>${w.port}</span>
-    <span class="chip ${w.verified?'chip-v':'chip-a'}">${w.verified?'Verified':'Assumed'}</span>
-    ${w.note?`<span class="wp-note">${w.note}</span>`:''}
-  </li>`).join('');
-  return `<h2>${v.ship}</h2>
-<p class="ident">${vc} verified · ${ac} assumed · ${wps.length} waypoints</p>
-${v.voyage_note?`<p class="note" style="margin-bottom:14px">${v.voyage_note}</p>`:''}
-<div class="sectlabel">Port calls in order</div>
-<ul class="calls">${calls}</ul>`;
+  const issues=(typeof CHECKS!=='undefined'?CHECKS.issues:[]).filter(i=>i.voyage_id===v.id);
+  const counts={card:0,register:0,inferred:0};
+  v.waypoints.forEach(w=>counts[w.evidence]++);
+  const calls=v.waypoints.map(w=>{
+    const ev=EVIDENCE[w.evidence];
+    const when=w.visits.map(x=>`${VISIT[x.type]||esc(x.type)} ${x.date?fmtDate(x.date):''}${x.uncertain?' (uncertain reading)':''}`).join(' · ');
+    const src=w.visits.find(x=>x.card);
+    return `<li><div class="pip ${ev.cls}"></div><span>${esc(w.port)}</span><span class="chip ${ev.cls}">${ev.short}</span>
+      <span class="wp-note">${when}${src?` · <a href="#" onclick="openCard('${esc(src.card)}');return false">see card</a>`:''}</span></li>`;
+  }).join('');
+  let body='';
+  if(!v.waypoints.length){
+    body=`<p class="note">No ports can be placed for this engagement. No voyage card for ${esc(v.ship)} has been found${v.engagement_place||v.discharge_place?', and the place written in the register cannot be identified':', and the register names no place'}.</p>`;
+  }else{
+    body=`<div class="sectlabel">Where the ship was while he was aboard</div><ul class="calls">${calls}</ul>`;
+  }
+  const checks=[];
+  issues.forEach(i=>checks.push(`<li class="${i.kind==='corrected'?'fix':'flag'}">${esc(i.text)}</li>`));
+  if(v.unreadable_entries) checks.push(`<li class="flag">${v.unreadable_entries} card entr${v.unreadable_entries>1?'ies':'y'} in this period could not be read confidently and ${v.unreadable_entries>1?'are':'is'} not shown.</li>`);
+  if(v.waypoints.some(w=>w.visits.some(x=>x.uncertain))) checks.push('<li class="flag">Some readings above are marked uncertain in the transcription.</li>');
+  const regcheck=v.register_check?`<div class="sectlabel">Register cross-check</div><p class="small">${esc(v.register_check.replace(/^(CHECKED|PARTIAL MATCH[^:]*|LIKELY TYPO)(\s*\([^)]*\))?:\s*/,''))}</p>`:'';
+  const imm=v.immigration_note?`<div class="sectlabel">US immigration record</div><p class="small">“${esc(v.immigration_note)}”</p>`:'';
+  return `<h2>${esc(v.ship)}</h2>
+<p class="ident">${counts.card} from card · ${counts.register} from register · ${counts.inferred} inferred</p>
+${basisBadge(v)}
+${v.route_basis==='card'?'<p class="small">Ports and dates are from the ship’s Lloyd’s voyage card. The lines between them are a modelled sea route, not the track she actually sailed.</p>':''}
+${v.route_basis==='register'&&v.waypoints.length>1?'<p class="small">Only where he joined and left are known. Any ports in between are unknown, so the dotted line just links the two.</p>':''}
+${body}
+${checks.length?`<div class="sectlabel">Open questions</div><ul class="checks">${checks.join('')}</ul>`:''}
+${imm}${regcheck}
+<p class="src-foot"><a href="method.html">How this was built, and what isn’t known</a></p>`;
 }
 
 // ============================================================
@@ -828,14 +912,10 @@ ${v.voyage_note?`<p class="note" style="margin-bottom:14px">${v.voyage_note}</p>
 // ============================================================
 function renderContext(){
   const v=VOYAGES[curIdx];
-  const yr=parseInt((v.engagement_date||v.discharge_date||'1918').slice(0,4));
-  const items=CONTEXT.map(e=>{
-    const ey=parseInt(e.yr);
-    const hi=Math.abs(ey-yr)<=3;
-    return `<li class="${hi?'hi':''}"><div class="yr">${e.yr}</div><div class="txt">${e.txt}</div></li>`;
-  }).join('');
-  return `<h2>Historical Context</h2>
-<p class="ident" style="margin-bottom:14px">Events across his career · highlighted events are near this voyage</p>
+  const yr=parseInt((v.engagement_date||v.discharge_date).slice(0,4));
+  const items=CONTEXT.map(e=>`<li class="${Math.abs(parseInt(e.yr)-yr)<=3?'hi':''}"><div class="yr">${e.yr}</div><div class="txt">${e.txt}</div>${e.basis?`<span class="src" style="margin-top:4px">${esc(e.basis)}</span>`:''}</li>`).join('');
+  return `<h2>Across his career</h2>
+<p class="ident" style="margin-bottom:14px">Highlighted events are near this voyage</p>
 <ul class="events">${items}</ul>`;
 }
 
@@ -844,78 +924,60 @@ function renderContext(){
 // ============================================================
 function openLb(src){if(!src)return;document.getElementById('lbImg').src=src;document.getElementById('lightbox').classList.add('open');}
 function closeLb(){document.getElementById('lightbox').classList.remove('open');}
-document.getElementById('lightbox').addEventListener('click',closeLb);
 document.getElementById('lbImg').addEventListener('click',e=>e.stopPropagation());
 
 // ============================================================
 // TIMELINE
 // ============================================================
 const Y0=1918,Y1=1964,YS=Y1-Y0;
+const yearFrac=s=>{const d=new Date(s+'T00:00:00');return d.getFullYear()+d.getMonth()/12+(d.getDate()-1)/365;};
 function updateHead(dateStr){
-  if(!dateStr) return;
-  const d = new Date(dateStr+'T00:00:00');
-  const y = d.getFullYear() + d.getMonth()/12;
-  const pct = Math.max(0, Math.min(100, (y - 1918) / 46 * 100));
-  const head = document.getElementById('tlHead');
-  if(head) head.style.left = pct + '%';
+  const pct=Math.max(0,Math.min(100,(yearFrac(dateStr)-Y0)/YS*100));
+  document.getElementById('tlHead').style.left=pct+'%';
 }
-
 function buildTimeline(){
-  const scale=document.getElementById('tlScale');
-  const field=document.getElementById('field');
+  const scale=document.getElementById('tlScale'), field=document.getElementById('field');
   for(let y=1920;y<=1960;y+=5){
-    const pct=(y-Y0)/YS*100;
     const t=document.createElement('div');
-    t.className='tl-tick';t.style.left=pct+'%';
+    t.className='tl-tick';t.style.left=((y-Y0)/YS*100)+'%';
     if(y%10===0){const s=document.createElement('span');s.textContent=y;t.appendChild(s);}
     scale.appendChild(t);
   }
   VOYAGES.forEach((v,i)=>{
-    const d1=v.engagement_date||v.discharge_date;
-    const d2=v.discharge_date||v.engagement_date;
-    if(!d1) return;
-    const y1=new Date(d1).getFullYear()+new Date(d1).getMonth()/12;
-    const y2=d2?new Date(d2).getFullYear()+new Date(d2).getMonth()/12:y1+0.5;
-    const left=Math.max(0,(y1-Y0)/YS*100);
-    const width=Math.max(0.6,(y2-y1)/YS*100);
-    const seg=document.createElement('div');
-    seg.className='tl-seg';seg.style.left=left+'%';seg.style.width=width+'%';
-    const lbl=v.ship.replace('City of ','').replace('SS ','').replace('RMS ','');
-    seg.innerHTML=`<b>${lbl}</b>`;
-    seg.onclick=()=>showVoyage(i);
-    seg.title=`${v.ship} · ${v.engaged} → ${v.discharged}`;
+    const d1=v.engagement_date||v.discharge_date, d2=v.discharge_date||v.engagement_date;
+    const y1=yearFrac(d1), y2=d2===d1?y1+0.3:yearFrac(d2);
+    const seg=document.createElement('button');
+    seg.className='tl-seg basis-'+v.route_basis;
+    seg.style.left=Math.max(0,(y1-Y0)/YS*100)+'%';
+    seg.style.width=Math.max(0.6,(y2-y1)/YS*100)+'%';
+    seg.innerHTML=`<b>${esc(v.ship.replace('City of ','').replace('SS ',''))}</b>`;
+    seg.onclick=e=>{e.stopPropagation();showVoyage(i);};
+    seg.title=`${v.ship} · ${fmtDate(v.engagement_date)||'?'} → ${fmtDate(v.discharge_date)||'?'} · ${BASIS[v.route_basis]}`;
     field.appendChild(seg);
   });
 }
 
-
 // About modal
-function openAbout(){
-  document.getElementById('aboutOverlay').classList.add('open');
-  document.addEventListener('keydown', aboutKey);
-}
-function closeAbout(){
-  document.getElementById('aboutOverlay').classList.remove('open');
-  document.removeEventListener('keydown', aboutKey);
-}
+function openAbout(){ document.getElementById('aboutOverlay').classList.add('open'); document.addEventListener('keydown',aboutKey); }
+function closeAbout(){ document.getElementById('aboutOverlay').classList.remove('open'); document.removeEventListener('keydown',aboutKey); }
 function aboutKey(e){ if(e.key==='Escape') closeAbout(); }
 
-
-// Position masthead buttons below the masthead panel
+// Position masthead buttons below the masthead panel (desktop only)
 function positionMastheadBtns(){
-  const mh = document.querySelector('.masthead');
-  const btns = document.querySelector('.masthead-btns');
-  if(mh && btns){
-    const r = mh.getBoundingClientRect();
-    btns.style.top = (r.bottom + 8) + 'px';
-    btns.style.left = r.left + 'px';
-  }
+  const mh=document.querySelector('.masthead'), btns=document.querySelector('.masthead-btns');
+  if(!mh||!btns) return;
+  if(window.innerWidth<=1280){ btns.style.top=''; btns.style.left=''; return; }
+  const r=mh.getBoundingClientRect();
+  btns.style.top=(r.bottom+8)+'px'; btns.style.left=r.left+'px';
 }
-window.addEventListener('load', positionMastheadBtns);
-window.addEventListener('resize', positionMastheadBtns);
+window.addEventListener('load',positionMastheadBtns);
+window.addEventListener('resize',positionMastheadBtns);
 
 buildTimeline();
-showVoyage(0);
+{
+  const i=VOYAGES.findIndex(v=>'#'+v.id===location.hash);
+  showVoyage(i>=0?i:0, i>=0);
+}
 
 // ============================================================
 // SEAMAN'S POUCH — 15 documents, hard-coded (no discovery needed)
@@ -1037,9 +1099,9 @@ function pouchNav(dir) {
     <div class="about-body">
       <h3>About This Project</h3>
       <p>I spent four years living on Borneo, where I spent many evenings watching the sun go down over the South China Sea. I always wondered whether my great-grandfather — who died when I was six — had sailed that very sea a hundred years before me.</p>
-      <p>He spent fifty years in the merchant navy, perhaps the best-documented workforce in history. His seaman's pouch sits in the basement of the National Archives at Kew. The voyage cards for the ships he sailed are held at the Guildhall Library, in the heart of the City of London. Getting all of that into a map felt like a fitting 21st-century benchmark for Claude and its data centres somewhere in the American midwest.</p>
-      <p>We believe he first signed up for the merchant navy during the First World War in 1915, aged 15. Later in his career he would serve his country for the duration of the Second World War, running Atlantic convoys — several of which are documented here — while the streets of Birkenhead were being regularly bombed back home. He had a ring engraved with a torpedo and <em>Xmas 1941</em>. We believe he arrived in Freetown on Boxing Day 1941, having sailed with the City of Rangoon in convoy OS13. No loss is recorded, and the torpedo link remains a mystery.</p>
-      <p>His career spanned 45–50 years, and we estimate that around 38 of those were spent aboard a vessel sailing under the Red Ensign. This site is a small acknowledgement of a remarkable career, and a tribute to all those who have served their country in the merchant navy.</p>
+      <p>His recorded service in the merchant navy runs from 1918 to 1963, perhaps the best-documented workforce in history. His seaman's pouch sits in the basement of the National Archives at Kew. The voyage cards for the ships he sailed are held at the Guildhall Library, in the heart of the City of London. Getting all of that into a map felt like a fitting 21st-century benchmark for Claude and its data centres somewhere in the American midwest.</p>
+      <p>We believe he first signed up for the merchant navy during the First World War in 1915, aged 15. Later in his career he would serve his country for the duration of the Second World War, running Atlantic convoys — several of which are documented here — while the streets of Birkenhead were being regularly bombed back home. He had a ring engraved with a torpedo and <em>Xmas 1941</em>. The City of Rangoon’s voyage card shows her arriving at Freetown on 21 December 1941 and staying over Christmas; we believe she sailed out in convoy OS13. No loss is recorded, and the torpedo link remains a mystery.</p>
+      <p>His recorded career spans 45 years, and we estimate that around 38 of those were spent aboard a vessel sailing under the Red Ensign. <a href="method.html">How the map was built, and what is and isn’t known</a>. This site is a small acknowledgement of a remarkable career, and a tribute to all those who have served their country in the merchant navy.</p>
       <div class="thanks">
         <span>With thanks to</span>
         Elizabeth and Isabelle at the Guildhall Library &nbsp;&middot;&nbsp;

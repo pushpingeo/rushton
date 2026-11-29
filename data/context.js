@@ -1,18 +1,16 @@
-// Historical context events for W. J. Rushton — A Life at Sea
-// Loaded as a classic script (not an ES module) so index.html
-// still works when opened directly via file:// as well as when served.
+// Historical context for W. J. Rushton — A Life at Sea.
+// Every item says what it rests on. Anything about where William or his ship
+// was must match the register or a voyage card; check before adding.
 const CONTEXT = [
-  {yr:"Oct 1918", txt:"William joins SS Ortega aged 18 — two weeks before the Armistice ending the First World War."},
-  {yr:"Nov 1918", txt:"Armistice Day, 11 November 1918. William is discharged at Ellis Island, New York on the very day the war ends."},
-  {yr:"1927–1935", txt:"Nearly 8 years on the Yorkshire (Bibby Line). An entire decade running Liverpool to Rangoon via Suez."},
-  {yr:"Sep 1939", txt:"War declared 3 September 1939. William is at sea — discharged just 5 days after the outbreak."},
-  {yr:"Jun 1940", txt:"Joins City of Dunkirk the week of Dunkirk — his first voyage as Chief Steward."},
-  {yr:"Nov 1941", txt:"Engaged on City of Rangoon, Birkenhead, 26 November 1941. The ring engraved 'Xmas 1941' dates from this voyage."},
-  {yr:"Jun 1943", txt:"Promoted to Purser and Chief Steward on City of Norwich — a dual appointment."},
-  {yr:"Sep 1943", txt:"Tunnel shaft fracture at sea — City of Norwich stranded in Madras for repairs from October 1943 through early 1944."},
-  {yr:"May 1945", txt:"VE Day — William is at sea on City of Norwich somewhere in the Indian Ocean."},
-  {yr:"Aug 1945", txt:"VJ Day — City of Norwich is in Australian waters. Both ends of the Second World War passed at sea."},
-  {yr:"Jun 1946", txt:"City of Norwich calls at Pearl Harbor — just five years after the attack that brought America into the war."},
-  {yr:"May 1947", txt:"Round-the-world voyage on City of Chester: Montreal, New York, Panama Canal, Philippines, Singapore, home."},
-  {yr:"Dec 1963", txt:"Final CRS10 entry — Rodsley, discharged 21 December 1963. Forty-five years of sea time ends."},
+  {yr:"Nov 1918", txt:"Discharged from SS Ortega at New York on 11 November 1918, Armistice Day, after joining her at Liverpool two weeks earlier.", basis:"CRS10 register"},
+  {yr:"1925–1940", txt:"Eight engagements on Bibby Line ships and Cunard’s Carmania, including nearly eight years on Yorkshire (1927–1935). No voyage cards for these ships have been found yet, so where they sailed is not known.", basis:"CRS10 register"},
+  {yr:"Sep 1939", txt:"Britain declares war on 3 September. The register has him leaving Shropshire five days later and joining Staffordshire the same day.", basis:"CRS10 register; general history"},
+  {yr:"Jun 1940", txt:"Joins City of Dunkirk on 16 June 1940 as Chief Steward, the week France fell.", basis:"CRS10 register; general history"},
+  {yr:"Dec 1941", txt:"City of Rangoon reaches Freetown on 21 December 1941 and sails on 8 January, so he spent Christmas there. A family ring is engraved with a torpedo and ‘Xmas 1941’.", basis:"Voyage card No. 7 (IMG_5650); family item"},
+  {yr:"Oct 1943", txt:"City of Norwich’s tunnel shaft fractures; she puts into Madras on 18 October and is laid up there for about four months. He was aboard as Purser.", basis:"Voyage card No. 9 (IMG_5648); CRS10 register"},
+  {yr:"May 1945", txt:"VE Day, 8 May. City of Norwich is at sea off south-east Australia, between Port Kembla (sailed 6 May) and Melbourne (arrived 9 May).", basis:"Voyage card No. 9 (IMG_5649)"},
+  {yr:"Aug 1945", txt:"VJ Day, 15 August. City of Norwich is in port in Ceylon, arrived the day before.", basis:"Voyage card No. 9 (IMG_5649)"},
+  {yr:"Apr–Oct 1947", txt:"City of Chester sails London to Quebec, Montreal and New York, then on to Los Angeles, Manila, Hong Kong, Shanghai and Singapore, and home through Suez: a full circuit of the world.", basis:"Voyage card No. 3 (IMG_5662)"},
+  {yr:"May 1949", txt:"Joins the brand-new City of Brooklyn, launched at Wallsend in December 1948, for her maiden voyage.", basis:"Voyage card No. 1 (IMG_5666)"},
+  {yr:"Dec 1963", txt:"Last entry in the register: discharged from Rodsley on 21 December 1963, forty-five years after his first recorded ship.", basis:"CRS10 register"},
 ];

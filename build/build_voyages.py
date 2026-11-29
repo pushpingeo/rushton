@@ -143,6 +143,13 @@ def route_legs(points):
             pass
         if not coords:
             method, coords = 'straight', [A, B]
+        # Keep longitudes continuous across the 180° meridian, otherwise a
+        # Pacific crossing is drawn the long way round the world.
+        for k in range(1, len(coords)):
+            while coords[k][0] - coords[k - 1][0] > 180:
+                coords[k] = [coords[k][0] - 360, coords[k][1]]
+            while coords[k][0] - coords[k - 1][0] < -180:
+                coords[k] = [coords[k][0] + 360, coords[k][1]]
         legs.append({'from': i, 'to': i + 1, 'method': method, 'coords': coords})
     return legs
 
