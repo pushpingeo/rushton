@@ -120,7 +120,7 @@ footer{border-top:1px solid var(--rule);padding:24px 0 40px;color:var(--dim);fon
 <p>One earlier transcription, of a City of Chester card, turned out not to match its photograph at all and was deleted. That’s why every card point on the map links back to the card it came from, so anyone can check the reading for themselves.</p>
 
 <h2>The data</h2>
-<p>The <strong>Data</strong> switch above the map shows it without leaving the site: his register exactly as transcribed, and every voyage card line from his time on each ship next to the card photograph. That includes the lines that aren’t drawn on the map. For the City of Rangoon voyage over Christmas 1941, hovering a line also outlines it on the card, so the reading can be checked by eye. Marking where each line sits on a card is done by hand (<a href="https://github.com/pushpingeo/rushton/blob/main/data/card_boxes.csv">card_boxes.csv</a>), and so far only that voyage is done.</p>
+<p>The <strong>Data</strong> switch in the top bar shows it without leaving the site: his register exactly as transcribed, and every voyage card line from his time on each ship next to the card photograph. That includes the lines that aren’t drawn on the map. For the City of Rangoon voyage over Christmas 1941, hovering a line also outlines it on the card, so the reading can be checked by eye. Marking where each line sits on a card is done by hand (<a href="https://github.com/pushpingeo/rushton/blob/main/data/card_boxes.csv">card_boxes.csv</a>), and so far only that voyage is done.</p>
 <p>All of it is public on <a href="https://github.com/pushpingeo/rushton">GitHub</a>: the register, the transcriptions, the port list, both scripts and the card photographs. To fix something, correct the source file (never the generated <code>data/voyages.js</code>), then run:</p>
 <p><code>python3 build/build_voyages.py &amp;&amp; python3 build/check_voyages.py</code></p>
 
@@ -129,8 +129,8 @@ footer{border-top:1px solid var(--rule);padding:24px 0 40px;color:var(--dim);fon
   <div class="wrap">W. J. Rushton — A Life at Sea. With thanks to Isabelle, Elisabeth and Sarah at the Guildhall Library, Casper at The National Archives, Doc Vernon at merchant-navy.net, and Brian Watson at benjidog.co.uk for the vessel photographs. <a href="./">Back to the map</a>.</div>
 </footer>
 
-<script src="data/voyages.js?v=20261129d"></script>
-<script src="data/checks.js?v=20261129d"></script>
+<script src="data/voyages.js?v=20261129e"></script>
+<script src="data/checks.js?v=20261129e"></script>
 <script>
 (function(){
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
