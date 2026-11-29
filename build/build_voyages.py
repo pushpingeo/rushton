@@ -109,10 +109,19 @@ for path in sorted(glob.glob(P('transcriptions', 'IMG_*.csv'))):
         e = {'img': img, 'seq': int(r['seq']) if r['seq'].isdigit() else None,
              'date': d, 'date_raw': r['date_raw'], 'type': r['type'],
              'port_id': r['port_id'], 'port_raw': r['port_raw'],
-             'uncertain': 'uncertain' in (r['notes'] or '').lower()}
+             'uncertain': 'uncertain' in (r['notes'] or '').lower(),
+             'inferred': (r['port_inferred'] or '').upper() == 'TRUE', 'note': r['notes'] or ''}
         entries_by_ship.setdefault(ship_key(cards[img]['ship_name']), []).append(e)
 for es in entries_by_ship.values():
     es.sort(key=lambda e: (e['date'] or date.max, e['img'], e['seq'] or 0))
+
+
+# ── Optional highlight boxes: where each entry sits on its card photo ──
+# data/card_boxes.csv: image,seq,x,y,w,h as fractions of the image (0-1).
+boxes = {}
+if os.path.exists(P('data', 'card_boxes.csv')):
+    for b in read(P('data', 'card_boxes.csv')):
+        boxes[(b['image'], int(b['seq']))] = [round(float(b[k]), 4) for k in ('x', 'y', 'w', 'h')]
 
 
 # ── Register, corrections, vessels, notes ───────────────────────────────
@@ -236,6 +245,32 @@ for row_no, r in enumerate(register, start=1):
     if not points:
         basis = 'none'
 
+    # Every transcribed line on the ship's cards while he was aboard, including
+    # the ones that don't go on the map (unreadable entries, blue-ink notes,
+    # sightings at sea), so the Data view can show exactly what was left out.
+    # Undated lines are included when they sit between in-window lines on a card.
+    span = {}
+    for e in in_window:
+        if e['seq'] is not None:
+            lo, hi = span.get(e['img'], (e['seq'], e['seq']))
+            span[e['img']] = (min(lo, e['seq']), max(hi, e['seq']))
+    card_lines = []
+    for e in all_entries:
+        if e['img'] not in span or e['seq'] is None:
+            continue
+        lo, hi = span[e['img']]
+        if not (lo <= e['seq'] <= hi):
+            continue
+        mapped = e['type'] in ROUTE_TYPES and e['port_id'] in ports
+        line = {'card': e['img'], 'seq': e['seq'], 'date': e['date'].isoformat() if e['date'] else None,
+                'date_raw': e['date_raw'], 'type': e['type'], 'port_raw': e['port_raw'],
+                'port': ports[e['port_id']]['name'] if e['port_id'] in ports else '',
+                'inferred_port': e['inferred'], 'note': e['note'], 'on_map': mapped and e in in_window}
+        if (e['img'], e['seq']) in boxes:
+            line['box'] = boxes[(e['img'], e['seq'])]
+        card_lines.append(line)
+    card_lines.sort(key=lambda l: (l['card'], l['seq']))
+
     imgs = sorted({e['img'] for e in in_window})
     if basis == 'inferred':
         imgs = sorted({v['card'] for p in points for v in p['visits']})
@@ -263,12 +298,14 @@ for row_no, r in enumerate(register, start=1):
         'discharge_status': dis_status,
         'immigration_note': r['USA Immigration Notes'].strip(),
         'register_check': r['card_verification'].strip(),
+        'register': {k: (r[k] or '').strip() for k in r if k},
         'corrections': fixes,
         'route_basis': basis,
         'card_images': [{'src': RAW + 'voyagecards/' + i, 'file': i,
                          'card': cards[i]['card_number'], 'side': cards[i]['card_side']} for i in imgs],
         'unreadable_entries': len(unreadable),
         'notes': notes.get(vid, []),
+        'card_lines': card_lines,
         'waypoints': points,
         'legs': route_legs(points),
     })

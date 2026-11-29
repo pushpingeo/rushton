@@ -505,6 +505,87 @@ dl.spec dd{margin:0}
   .panel{max-height:36vh}
   .map-msg{top:38%}
 }
+/* ── Data view ─────────────────────────────────────────────── */
+.view-switch{display:flex;border:1px solid var(--hair);border-radius:2px;overflow:hidden;margin-right:4px}
+.view-switch button{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:0 12px;min-height:36px;color:var(--lamp-dim)}
+.view-switch button.on{background:var(--brass);color:#071628;font-weight:600}
+.view-switch button:not(.on):hover{color:#fff;background:rgba(255,255,255,.06)}
+body.view-data .legend,body.view-data #mapMsg,body.view-data .masthead .sub,body.view-data .masthead .ensign{display:none}
+body.view-data #map{visibility:hidden}
+body.view-data .stage{background:#06101d}
+body.view-data .masthead-btns{flex-direction:row}
+.dv{position:absolute;z-index:4;display:flex;flex-direction:column;gap:6px;min-height:0;color:var(--lamp)}
+.dv[hidden]{display:none}
+.dv-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:4px}
+.dv-head h3{font-family:"Big Shoulders Display",sans-serif;font-weight:600;text-transform:uppercase;font-size:19px;letter-spacing:.03em;margin:0}
+.dv-sub{font-size:11.5px;color:var(--lamp-dim);flex:1 1 280px}
+.dv-dl{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);text-decoration:none;border:1px solid rgba(201,162,39,.4);border-radius:2px;padding:4px 8px}
+.dv-dl:hover{color:#fff;border-color:var(--brass)}
+.dv-reg{flex:0 0 auto;max-height:30%;overflow:auto;border:1px solid var(--hair);border-radius:2px;background:rgba(4,18,40,.9)}
+.dv-body{flex:1;min-height:0;display:flex;gap:10px}
+.dv-entries{flex:1.25;min-width:0;overflow:auto;border:1px solid var(--hair);border-radius:2px;background:rgba(4,18,40,.9)}
+.dv table{border-collapse:collapse;width:100%;font-size:11.5px}
+.dv th{position:sticky;top:0;z-index:1;background:#0b2242;text-align:left;font-family:"IBM Plex Mono",monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--lamp-dim);font-weight:500;padding:6px 8px;white-space:nowrap;border-bottom:1px solid var(--hair)}
+.dv td{padding:5px 8px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:top;white-space:nowrap}
+.dv td.clip{max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.dv td.mono{font-family:"IBM Plex Mono",monospace;font-size:10.5px}
+.dv td.num{color:var(--lamp-dim);text-align:right}
+.dv td.ctr{text-align:center}
+.dv .dim{color:rgba(168,196,216,.55)}
+.dv .ok{color:var(--brass)}
+.dv s{color:rgba(168,196,216,.6)}
+.dv sup{font-size:8px;color:var(--brass);margin-left:2px;cursor:help}
+.dv .tag{font-family:"IBM Plex Mono",monospace;font-size:8px;letter-spacing:.06em;color:var(--lamp-dim);border:1px dashed rgba(255,255,255,.25);border-radius:2px;padding:0 4px;cursor:help}
+#regTable tbody tr{cursor:pointer}
+#regTable tbody tr:hover{background:rgba(255,255,255,.05)}
+#regTable tbody tr.sel{background:rgba(201,162,39,.16);box-shadow:inset 3px 0 0 var(--brass)}
+.basis-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:0}
+.basis-dot.basis-card{background:var(--brass)}
+.basis-dot.basis-register{background:#fff;border:1.5px solid var(--brass)}
+.basis-dot.basis-inferred{border:1.5px solid var(--brass)}
+.basis-dot.basis-none{border:1px dashed rgba(255,255,255,.4)}
+#lineTable tbody tr{cursor:pointer}
+#lineTable tbody tr.off td{color:rgba(232,238,245,.55)}
+#lineTable tbody tr.hov{background:rgba(255,255,255,.07)}
+#lineTable tbody tr.pin{background:rgba(201,162,39,.18);box-shadow:inset 3px 0 0 var(--brass)}
+#lineTable tbody tr.has-box td:first-child::after{content:" \25A2";color:var(--brass)}
+.dv-card{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.dv-card-tabs{display:flex;flex-wrap:wrap;gap:4px}
+.dv-card-tabs button{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--lamp-dim);border:1px solid var(--hair);border-radius:2px;padding:4px 8px}
+.dv-card-tabs button.on{color:#071628;background:var(--brass);border-color:var(--brass)}
+.dv-frame{position:relative;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--hair);border-radius:2px;background:#e9e6df;cursor:zoom-in;flex-shrink:0}
+.dv-zoom{position:absolute;inset:0;transition:transform .35s ease}
+.dv-zoom img{display:block;width:100%;height:100%;object-fit:fill}
+.dv-box{position:absolute;display:none;border:2.5px solid #d4202c;border-radius:3px;box-shadow:0 0 0 2000px rgba(0,0,0,.22);pointer-events:none}
+.dv-loading{position:absolute;inset:0;display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#456;background:#e9e6df}
+.dv-loading[hidden]{display:none}
+.dv-cap{font-size:11.5px;line-height:1.45;color:var(--lamp);overflow:auto;min-height:0}
+.dv-cap .dim{color:var(--lamp-dim)}
+.dv-empty{font-size:13px;color:var(--lamp-dim);line-height:1.55;max-width:60ch;padding:10px 2px}
+/* stacked when the data area itself is narrow (set from layoutDataView) */
+.dv.narrow .dv-body{flex-direction:column;overflow:auto}
+.dv.narrow .dv-entries{flex:none;max-height:60vh}
+.dv.narrow .dv-card{flex:none;overflow:visible}
+@media (max-width:600px){
+  .map-nav{flex-wrap:wrap;justify-content:center}
+  .view-switch{flex-basis:100%;margin:0 0 4px}
+  .view-switch button{flex:1;min-height:32px}
+}
+@media (max-width:900px){
+  body.view-data .panel{display:none}
+  .dv{overflow:auto}
+  .dv-reg{max-height:none;flex:none}
+}
+@media (max-width:700px){
+  .dv table,.dv tbody{display:block}
+  .dv thead{display:none}
+  .dv tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:8px 10px;border-bottom:1px solid var(--hair)}
+  .dv td{border:0;padding:0;white-space:normal}
+  .dv td.clip{grid-column:1/-1;max-width:none;white-space:normal;color:var(--lamp-dim)}
+  #regTable td:nth-child(1),#regTable td:nth-child(8){display:none}
+  #regTable td:nth-child(2){font-weight:500;grid-column:1/-1}
+  .view-switch button{padding:0 9px}
+}
 </style>
 </head>
 <body>
@@ -552,6 +633,10 @@ dl.spec dd{margin:0}
     </div>
 
     <div class="map-nav">
+      <div class="view-switch" role="group" aria-label="View">
+        <button data-view="map" class="on" aria-pressed="true" onclick="setView('map')">Map</button>
+        <button data-view="data" aria-pressed="false" onclick="setView('data')">Data</button>
+      </div>
       <button class="nav-btn" id="prevBtn" onclick="navigate(-1)">◀ Prev</button>
       <div class="nav-info">
         <span class="nav-counter" id="navCounter">&nbsp;</span>
@@ -563,6 +648,19 @@ dl.spec dd{margin:0}
   </div>
 
   <div id="mapMsg" class="map-msg" hidden></div>
+
+  <section id="dataView" class="dv" hidden aria-label="Data behind the map">
+    <div class="dv-head">
+      <h3>CRS10 register</h3><span class="dv-sub">His engagements as written on his CRS10 card · click a row to select that voyage</span>
+      <a class="dv-dl" href="https://github.com/pushpingeo/rushton/blob/main/transcriptions/engagements.csv" target="_blank" rel="noopener">Download CSV</a>
+    </div>
+    <div class="dv-reg"><table id="regTable"></table></div>
+    <div class="dv-head">
+      <h3 id="dvTitle">Voyage card lines</h3><span class="dv-sub" id="dvSub"></span>
+      <button class="dv-dl" id="dvCsv" onclick="downloadLines()">Download CSV</button>
+    </div>
+    <div class="dv-body" id="dvBody"></div>
+  </section>
 
   <div class="legend">
     <div class="leg-item"><div class="leg-dot" style="background:#C9A227"></div>Port on voyage card</div>
@@ -610,9 +708,9 @@ dl.spec dd{margin:0}
 <!-- ?v= is a cache-buster: bump it whenever the build re-generates the data,
      so returning visitors don't keep a stale cached copy. -->
 <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
-<script src="data/voyages.js?v=20261129b"></script>
-<script src="data/checks.js?v=20261129b"></script>
-<script src="data/context.js?v=20261129b"></script>
+<script src="data/voyages.js?v=20261129c"></script>
+<script src="data/checks.js?v=20261129c"></script>
+<script src="data/context.js?v=20261129c"></script>
 <script>
 // ============================================================
 // HELPERS
@@ -701,7 +799,7 @@ function drawVoyage(idx){
   showMapMsg(v.route_basis==='none'
     ? `<b>No route for this engagement</b>No voyage card for ${esc(v.ship)} has been found, and the register gives no place${v.engagement_place||v.discharge_place?' that can be located':''}. Only the dates are known.`
     : '');
-  if(!mapReady) return;
+  if(!mapReady||view==='data') return;
   const card=[],reg=[];
   v.legs.forEach(l=>{
     const f={type:'Feature',geometry:{type:'LineString',coordinates:l.coords},properties:{}};
@@ -777,6 +875,7 @@ function showVoyage(idx,fromHash){
   document.querySelectorAll('.tl-seg')[idx]?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
   renderPane(curPane);
   drawVoyage(idx);
+  renderData();
   if(!fromHash) history.replaceState(null,'','#'+v.id);
 }
 function step(d){
@@ -959,6 +1058,155 @@ function buildTimeline(){
   });
 }
 
+// ============================================================
+// DATA VIEW: the register and the card transcriptions behind the map
+// ============================================================
+let view='map', pinnedLine=null, cardShown=null;
+const TYPE_LABEL={arrival:'Arrival',sailing:'Sailing',transit:'Passed',engaged:'Engaged',discharged:'Discharged',note:'Note',speaking:'Sighted at sea',unknown:'Unreadable'};
+const RAW_CSV='https://raw.githubusercontent.com/pushpingeo/rushton/refs/heads/main/transcriptions/engagements.csv';
+const CARD_URL=f=>'https://raw.githubusercontent.com/pushpingeo/rushton/refs/heads/main/voyagecards/'+f;
+
+function setView(v){
+  view=v;
+  document.body.classList.toggle('view-data',v==='data');
+  document.querySelectorAll('.view-switch button').forEach(b=>{const on=b.dataset.view===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  document.getElementById('dataView').hidden=v!=='data';
+  positionMastheadBtns();
+  if(v==='data'){ renderRegister(); renderData(); }
+  requestAnimationFrame(()=>{ layoutDataView(); if(v==='map'&&map){ map.resize(); drawVoyage(curIdx); } });
+}
+
+// The data view fills the clear space between the header controls and the side panel.
+function layoutDataView(){
+  if(view!=='data') return;
+  const dv=document.getElementById('dataView'), stage=document.querySelector('.stage').getBoundingClientRect();
+  const bottoms=['.masthead','.masthead-btns','.map-nav'].map(s=>document.querySelector(s)?.getBoundingClientRect().bottom||0);
+  const W=window.innerWidth;
+  dv.style.top=(Math.max(...bottoms)-stage.top+12)+'px';
+  dv.style.left=(W<=900?10:22)+'px';
+  dv.style.right=(W>900?(W-document.querySelector('.panel').getBoundingClientRect().left+16):10)+'px';
+  dv.style.bottom='12px';
+  dv.classList.toggle('narrow',dv.getBoundingClientRect().width<860);
+}
+window.addEventListener('resize',layoutDataView);
+
+function regDate(v,field){
+  const fix=v.corrections.find(c=>c.field===field);
+  const shown=field==='engagement_date'?v.register['Engagement Date']:v.register['Discharge Date'];
+  if(fix) return `<s title="As written in the register">${esc(fix.register_value)}</s> ${esc(fix.corrected_value)}<sup title="${esc(fix.reason)}">fixed</sup>`;
+  return esc(shown)||'<span class="dim">—</span>';
+}
+function renderRegister(){
+  const rows=VOYAGES.map((v,i)=>{
+    const r=v.register;
+    return `<tr data-i="${i}" class="${i===curIdx?'sel':''}">
+      <td class="num">${v.register_row}</td><td>${esc(r['Ship Name'])}</td><td class="mono">${esc(r['Ship Number'])}</td>
+      <td class="mono">${regDate(v,'engagement_date')}</td><td>${esc(r['Engagement Place'])}</td>
+      <td class="mono">${regDate(v,'discharge_date')}${v.discharge_status==='placeholder'?' <span class="tag" title="Same as the next engagement date: not a recorded discharge">placeholder</span>':''}</td><td>${esc(r['Discharge Place'])}</td>
+      <td class="mono">${esc(r['F or H'])}</td><td>${esc(r['Rank'])}</td>
+      <td><span class="basis-dot basis-${v.route_basis}"></span>${{card:'Card',register:'Register',inferred:'Inferred',none:'None'}[v.route_basis]}</td>
+      <td class="clip" title="${esc(r['USA Immigration Notes'])}">${esc(r['USA Immigration Notes'])}</td></tr>`;
+  }).join('');
+  document.getElementById('regTable').innerHTML=`<thead><tr><th>Row</th><th>Ship</th><th>Off. no.</th><th>Engaged</th><th>Place</th><th>Discharged</th><th>Place</th><th title="Foreign-going or Home trade">F/H</th><th>Rank</th><th>Route from</th><th>US immigration note</th></tr></thead><tbody>${rows}</tbody>`;
+  document.querySelectorAll('#regTable tbody tr').forEach(tr=>tr.addEventListener('click',()=>showVoyage(+tr.dataset.i)));
+}
+function syncRegister(){
+  document.querySelectorAll('#regTable tbody tr').forEach(tr=>tr.classList.toggle('sel',+tr.dataset.i===curIdx));
+  const sel=document.querySelector('#regTable tr.sel'), wrap=document.querySelector('.dv-reg');
+  if(sel&&wrap){
+    if(window.innerWidth<=900) sel.scrollIntoView({block:'start',behavior:'smooth'});
+    else { const top=sel.offsetTop-wrap.clientHeight/2+sel.offsetHeight; wrap.scrollTo({top:Math.max(0,top),behavior:'smooth'}); }
+  }
+}
+
+function renderData(){
+  if(view!=='data') return;
+  syncRegister();
+  const v=VOYAGES[curIdx], lines=v.card_lines;
+  pinnedLine=null;
+  const dates=`${fmtDate(v.engagement_date)||'?'} – ${fmtDate(v.discharge_date)||'?'}`;
+  document.getElementById('dvTitle').textContent=`Card lines: ${v.ship}`;
+  const off=lines.filter(l=>!l.on_map).length;
+  document.getElementById('dvSub').textContent=lines.length
+    ? `${dates} · ${lines.length} lines from ${new Set(lines.map(l=>l.card)).size} card side${new Set(lines.map(l=>l.card)).size>1?'s':''}${off?` · ${off} not on the map`:''} · hover a line to find it on the card`
+    : `${dates}`;
+  document.getElementById('dvCsv').hidden=!lines.length;
+  const body=document.getElementById('dvBody');
+  if(!lines.length){
+    body.innerHTML=`<p class="dv-empty">${v.route_basis==='none'
+      ?`No voyage card for ${esc(v.ship)} has been found, so there are no card lines for this engagement. The register row above is everything that is known.`
+      :`No card lines fall inside these dates. ${v.route_basis==='inferred'?'The map shows the ship’s last position on her card before he joined.':'The map shows the places named in the register.'}`}</p>`;
+    return;
+  }
+  body.innerHTML=`<div class="dv-entries"><table id="lineTable"><thead><tr><th>Card · line</th><th>As written</th><th>Date</th><th>Type</th><th>Port as written</th><th>Port</th><th>Map</th><th>Transcriber’s note</th></tr></thead><tbody>${
+    lines.map((l,k)=>`<tr data-k="${k}" class="${l.on_map?'':'off'}${l.box?' has-box':''}">
+      <td class="mono">${cardNo(l.card)} · ${l.seq}</td>
+      <td class="mono">${esc(l.date_raw)}</td><td class="mono">${l.date?esc(l.date):'<span class="dim">—</span>'}</td>
+      <td>${TYPE_LABEL[l.type]||esc(l.type)}</td>
+      <td class="mono">${esc(l.port_raw)}${l.inferred_port?'<span class="dim" title="Not written on this line: carried from the line above"> (same)</span>':''}</td>
+      <td>${esc(l.port)}</td>
+      <td class="ctr">${l.on_map?'<span class="ok" title="On the map">✓</span>':'<span class="dim" title="Not drawn on the map">–</span>'}</td>
+      <td class="clip">${esc(l.note)}</td></tr>`).join('')}</tbody></table></div>
+    <div class="dv-card"><div class="dv-card-tabs" id="dvTabs"></div>
+      <div class="dv-frame" id="dvFrame" title="Click to open the full card"><div class="dv-zoom" id="dvZoom"><img id="dvImg" alt="Voyage card"><div class="dv-box" id="dvBox"></div></div><span class="dv-loading" id="dvLoading">Loading card…</span></div>
+      <div class="dv-cap" id="dvCap"></div></div>`;
+  const cardsUsed=[...new Set(lines.map(l=>l.card))];
+  document.getElementById('dvTabs').innerHTML=cardsUsed.map(c=>`<button data-card="${c}">${cardLabel(c)}</button>`).join('');
+  document.querySelectorAll('#dvTabs button').forEach(b=>b.addEventListener('click',()=>{pinnedLine=null;showCardLine(null,b.dataset.card);}));
+  const rows=document.querySelectorAll('#lineTable tbody tr');
+  rows.forEach(tr=>{
+    tr.addEventListener('mouseenter',()=>{ if(pinnedLine===null) showCardLine(+tr.dataset.k); });
+    tr.addEventListener('click',()=>{ const k=+tr.dataset.k; pinnedLine=pinnedLine===k?null:k; rows.forEach(r=>r.classList.toggle('pin',+r.dataset.k===pinnedLine)); showCardLine(k); });
+  });
+  document.getElementById('dvFrame').addEventListener('click',()=>openLb(document.getElementById('dvImg').src));
+  cardShown=null;
+  showCardLine(null,cardsUsed[0]);
+}
+function cardNo(file){ const c=VOYAGES[curIdx].card_images.find(c=>c.file===file); return c?`No. ${c.card}${c.side==='first'?'a':'b'}`:file.replace('.jpeg',''); }
+function cardLabel(file){ const c=VOYAGES[curIdx].card_images.find(c=>c.file===file); return c?`Card ${c.card}, ${c.side} side`:file.replace('.jpeg',''); }
+
+function showCardLine(k,cardFile){
+  const v=VOYAGES[curIdx], l=k===null?null:v.card_lines[k];
+  const file=l?l.card:cardFile;
+  document.querySelectorAll('#lineTable tbody tr').forEach(r=>r.classList.toggle('hov',l&&+r.dataset.k===k));
+  document.querySelectorAll('#dvTabs button').forEach(b=>b.classList.toggle('on',b.dataset.card===file));
+  const img=document.getElementById('dvImg'), box=document.getElementById('dvBox'), zoom=document.getElementById('dvZoom');
+  if(cardShown!==file){
+    cardShown=file;
+    document.getElementById('dvLoading').hidden=false;
+    img.onload=()=>{const ld=document.getElementById('dvLoading'); if(ld) ld.hidden=true;};
+    img.src=CARD_URL(file);
+  }
+  if(l&&l.box){
+    const [x,y,w,h]=l.box, pad=0.006;
+    Object.assign(box.style,{display:'block',left:(x-pad)*100+'%',top:(y-pad)*100+'%',width:(w+2*pad)*100+'%',height:(h+2*pad)*100+'%'});
+    // Zoom so the entry is readable, centred in the frame.
+    const s=2.4, cx=x+w/2, cy=y+h/2;
+    zoom.style.transformOrigin='0 0';
+    zoom.style.transform=`translate(${(0.5-cx*s)*100}%, ${(0.5-cy*s)*100}%) scale(${s})`;
+  }else{
+    box.style.display='none';
+    zoom.style.transform='none';
+  }
+  const cap=document.getElementById('dvCap');
+  if(l){
+    cap.innerHTML=`<b>${cardLabel(l.card)}, line ${l.seq}</b>: ${TYPE_LABEL[l.type]||esc(l.type)} ${esc(l.port_raw)} ${esc(l.date_raw)}${l.port?` → ${esc(l.port)}`:''}${l.date?`, ${fmtDate(l.date)}`:''}${l.note?`<br><span class="dim">${esc(l.note)}</span>`:''}${l.box?'':'<br><span class="dim">Where this line sits on the card hasn’t been marked yet.</span>'}`;
+  }else{
+    cap.innerHTML=`<b>${cardLabel(file)}</b> <span class="dim">· Lloyd’s Voyage Record Card, Guildhall Library</span>`;
+  }
+}
+
+function downloadLines(){
+  const v=VOYAGES[curIdx];
+  const cols=['card','seq','date_raw','date','type','port_raw','port','on_map','note'];
+  const q=x=>{x=x==null?'':String(x);return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x;};
+  const csv=[cols.join(',')].concat(v.card_lines.map(l=>cols.map(c=>q(l[c])).join(','))).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download=`${v.id}-card-lines.csv`; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+
 // About modal
 function openAbout(){ document.getElementById('aboutOverlay').classList.add('open'); document.addEventListener('keydown',aboutKey); }
 function closeAbout(){ document.getElementById('aboutOverlay').classList.remove('open'); document.removeEventListener('keydown',aboutKey); }
@@ -968,7 +1216,7 @@ function aboutKey(e){ if(e.key==='Escape') closeAbout(); }
 function positionMastheadBtns(){
   const mh=document.querySelector('.masthead'), btns=document.querySelector('.masthead-btns');
   if(!mh||!btns) return;
-  if(window.innerWidth<=1280){ btns.style.top=''; btns.style.left=''; return; }
+  if(window.innerWidth<=1280){ btns.style.top=''; btns.style.left=''; layoutDataView&&layoutDataView(); return; }
   const r=mh.getBoundingClientRect();
   btns.style.top=(r.bottom+8)+'px'; btns.style.left=r.left+'px';
 }
